@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws &amp; Care Veterinary Clinic — Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Veterinary Clinic Management System · F1 Connected Read Portal</p>
+        <h1>Paws &amp; Care Clinic Directory</h1>
+      </div>
+      <div class="header-meta">
+        <span class="api-badge" id="api-base-label">API: loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tab-bar" aria-label="Primary sections">
+      <button type="button" class="tab-btn active" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
+      <button type="button" class="tab-btn" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
+      <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Vets</button>
+    </nav>
+
+    <!-- TAB 1: Pets List & Detail -->
+    <section id="pets-panel" class="tab-section active">
+      <div class="controls-card">
+        <form id="pet-filter-form" class="controls-grid">
+          <div class="field">
+            <label for="species-filter">Filter by Species</label>
+            <select id="species-filter" name="species">
+              <option value="">All Species</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="custom-species-input">Or Custom Species Query</label>
+            <input type="text" id="custom-species-input" placeholder="e.g. Dog, Cat, Rabbit">
+          </div>
+          <div class="field">
+            <label for="sort-select">Sort By</label>
+            <select id="sort-select" name="sort">
+              <option value="id,asc">ID (Ascending)</option>
+              <option value="name,asc">Name (A–Z)</option>
+              <option value="name,desc">Name (Z–A)</option>
+              <option value="age,desc">Age (Oldest First)</option>
+              <option value="species,asc">Species (A–Z)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size-select">Page Size</label>
+            <select id="size-select" name="size">
+              <option value="5" selected>5 per page</option>
+              <option value="10">10 per page</option>
+              <option value="20">20 per page</option>
+            </select>
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="apply-filters-btn">Apply</button>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset</button>
+          </div>
+        </form>
+
+        <form id="pet-id-lookup-form" class="lookup-row">
+          <label for="pet-id-input">Inspect Pet by ID (try 1 or 999999):</label>
+          <input type="number" id="pet-id-input" min="1" placeholder="Enter Pet ID" required>
+          <button type="submit" class="btn btn-outline" id="lookup-pet-btn">Load Detail</button>
+        </form>
+      </div>
+
+      <div class="split-layout">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Registered Clinic Pets</h2>
+            <span class="meta-pill" id="pets-count-pill">0 total</span>
+          </div>
+
+          <div id="pets-status" class="status-banner" role="status" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Registered clinic pets">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Microchip</th>
+                  <th>Name</th>
+                  <th>Species</th>
+                  <th>Breed</th>
+                  <th>Age</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="pets-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar" id="pagination-bar">
+            <button type="button" class="btn btn-secondary" id="prev-page-btn" disabled>Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button type="button" class="btn btn-secondary" id="next-page-btn" disabled>Next</button>
+          </div>
+        </div>
+
+        <aside class="panel-card detail-card" aria-label="Selected pet details">
+          <div class="panel-header">
+            <h2>Pet Detail Record</h2>
+            <span class="meta-pill" id="detail-id-pill">None selected</span>
+          </div>
+          <div id="pet-detail-status" class="status-banner" role="status" aria-live="polite">
+            Select a pet from the list or look up an ID to inspect details.
+          </div>
+          <div id="pet-detail-content" class="detail-body hidden">
+            <dl class="detail-grid" id="pet-detail-fields"></dl>
+
+            <div class="sub-block">
+              <h3>Owner Information</h3>
+              <div id="pet-owner-info" class="muted-box"></div>
+            </div>
+
+            <div class="sub-block">
+              <h3>Vaccination History</h3>
+              <ul id="pet-vaccinations-list" class="clean-list"></ul>
+            </div>
+
+            <div class="sub-block">
+              <h3>Appointments</h3>
+              <ul id="pet-appointments-list" class="clean-list"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Owners Directory -->
+    <section id="owners-panel" class="tab-section hidden">
+      <div class="split-layout">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Pet Owners</h2>
+            <button type="button" class="btn btn-outline" id="reload-owners-btn">Refresh</button>
+          </div>
+          <div id="owners-status" class="status-banner" role="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Pet owners">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Phone</th>
+                  <th>Pets</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="owners-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel-card detail-card">
+          <div class="panel-header">
+            <h2>Owner Profile &amp; Pets</h2>
+            <span class="meta-pill" id="owner-detail-pill">None selected</span>
+          </div>
+          <div id="owner-detail-status" class="status-banner" role="status" aria-live="polite">
+            Select an owner to view contact information and linked pets.
+          </div>
+          <div id="owner-detail-content" class="detail-body hidden">
+            <dl class="detail-grid" id="owner-detail-fields"></dl>
+            <div class="sub-block">
+              <h3>Registered Pets</h3>
+              <ul id="owner-pets-list" class="clean-list"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: Appointments & Veterinarians -->
+    <section id="schedule-panel" class="tab-section hidden">
+      <div class="stack-layout">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Clinic Appointment Schedule</h2>
+            <button type="button" class="btn btn-outline" id="reload-appointments-btn">Refresh</button>
+          </div>
+          <div id="appointments-status" class="status-banner" role="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Clinic appointments">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date &amp; Time</th>
+                  <th>Pet (Species)</th>
+                  <th>Owner</th>
+                  <th>Veterinarian</th>
+                  <th>Reason</th>
+                  <th>Fee</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2>Clinic Veterinarians</h2>
+            <span class="meta-pill" id="vets-count-pill">0</span>
+          </div>
+          <div id="vets-status" class="status-banner" role="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Veterinarians">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Specialization</th>
+                  <th>License Number</th>
+                </tr>
+              </thead>
+              <tbody id="vets-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
