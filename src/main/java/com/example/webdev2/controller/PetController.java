@@ -62,4 +62,11 @@ public class PetController {
     public ResponseEntity<List<String>> getAllSpecies() {
         return ResponseEntity.ok(petService.getAllSpecies());
     }
+
+    @PostMapping("/batch")
+    public ResponseEntity<String> batchRegister(@RequestBody List<Pet> pets) {
+        petService.batchRegister(pets);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("Batch registered " + pets.size() + " pets.");
+    }
 }
