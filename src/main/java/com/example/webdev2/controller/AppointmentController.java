@@ -6,6 +6,8 @@ import com.example.webdev2.dto.CompleteVisitRequest;
 import com.example.webdev2.service.AppointmentService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -35,21 +37,25 @@ public class AppointmentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<AppointmentDTO>> getAllAppointments() {
-        return ResponseEntity.ok(appointmentService.findAll());
+    @PreAuthorize("@clinicAccessGuard.isManagerOrReader(authentication) or @clinicAccessGuard.isOwnerRole(authentication)")
+    public ResponseEntity<List<AppointmentDTO>> getAllAppointments(Authentication authentication) {
+        return ResponseEntity.ok(appointmentService.findAllScoped(authentication));
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("@clinicAccessGuard.canReadAppointment(authentication, #id)")
     public ResponseEntity<AppointmentDTO> getAppointmentById(@PathVariable Long id) {
         return ResponseEntity.ok(appointmentService.findById(id));
     }
 
     @GetMapping("/pet/{petId}")
+    @PreAuthorize("@clinicAccessGuard.canReadPet(authentication, #petId)")
     public ResponseEntity<List<AppointmentDTO>> getAppointmentsByPet(@PathVariable Long petId) {
         return ResponseEntity.ok(appointmentService.findByPetId(petId));
     }
 
     @PostMapping("/book")
+    @PreAuthorize("@clinicAccessGuard.isManager(authentication)")
     public ResponseEntity<AppointmentDTO> bookAppointment(@Valid @RequestBody BookAppointmentRequest request) {
         AppointmentDTO created = appointmentService.bookAppointment(request);
         URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
@@ -60,12 +66,14 @@ public class AppointmentController {
     }
 
     @PostMapping("/{id}/complete-visit")
+    @PreAuthorize("@clinicAccessGuard.isManager(authentication)")
     public ResponseEntity<AppointmentDTO> completeVisit(@PathVariable Long id,
                                                         @Valid @RequestBody CompleteVisitRequest request) {
         return ResponseEntity.ok(appointmentService.completeVisitWithVaccination(id, request));
     }
 
     @PatchMapping("/{id}/cancel")
+    @PreAuthorize("@clinicAccessGuard.isManager(authentication)")
     public ResponseEntity<AppointmentDTO> cancelAppointment(@PathVariable Long id) {
         return ResponseEntity.ok(appointmentService.cancelAppointment(id));
     }

@@ -14,4 +14,7 @@ public interface OwnerRepository extends JpaRepository<Owner, Long> {
 
     @EntityGraph(attributePaths = "pets")
     Optional<Owner> findWithPetsById(Long id);
+
+    @EntityGraph(attributePaths = "pets")
+    List<Owner> findByIdOrderByIdAsc(Long id);
 }

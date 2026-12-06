@@ -14,6 +14,8 @@ import com.example.webdev2.repository.AppointmentRepository;
 import com.example.webdev2.repository.PetRepository;
 import com.example.webdev2.repository.VaccinationRecordRepository;
 import com.example.webdev2.repository.VeterinarianRepository;
+import com.example.webdev2.security.ClinicAccessGuard;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,21 +40,37 @@ public class AppointmentService {
     private final PetRepository petRepository;
     private final VeterinarianRepository veterinarianRepository;
     private final VaccinationRecordRepository vaccinationRecordRepository;
+    private final ClinicAccessGuard clinicAccessGuard;
 
     public AppointmentService(AppointmentRepository appointmentRepository,
                               PetRepository petRepository,
                               VeterinarianRepository veterinarianRepository,
-                              VaccinationRecordRepository vaccinationRecordRepository) {
+                              VaccinationRecordRepository vaccinationRecordRepository,
+                              ClinicAccessGuard clinicAccessGuard) {
         this.appointmentRepository = appointmentRepository;
         this.petRepository = petRepository;
         this.veterinarianRepository = veterinarianRepository;
         this.vaccinationRecordRepository = vaccinationRecordRepository;
+        this.clinicAccessGuard = clinicAccessGuard;
     }
 
     public List<AppointmentDTO> findAll() {
         return appointmentRepository.findAllWithDetails().stream()
                 .map(this::toDTO)
                 .toList();
+    }
+
+    public List<AppointmentDTO> findAllScoped(Authentication auth) {
+        if (auth != null && clinicAccessGuard.isOwnerRole(auth) && !clinicAccessGuard.isManagerOrReader(auth)) {
+            Long ownerId = clinicAccessGuard.getAuthenticatedOwnerId(auth);
+            if (ownerId == null) {
+                return List.of();
+            }
+            return appointmentRepository.findByOwnerIdWithDetails(ownerId).stream()
+                    .map(this::toDTO)
+                    .toList();
+        }
+        return findAll();
     }
 
     public AppointmentDTO findById(Long id) {

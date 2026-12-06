@@ -10,6 +10,8 @@ import com.example.webdev2.exception.ResourceNotFoundException;
 import com.example.webdev2.model.Owner;
 import com.example.webdev2.repository.OwnerRepository;
 import com.example.webdev2.repository.PetRepository;
+import com.example.webdev2.security.ClinicAccessGuard;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,19 +28,35 @@ public class OwnerService {
     private final OwnerRepository ownerRepository;
     private final PetRepository petRepository;
     private final PetService petService;
+    private final ClinicAccessGuard clinicAccessGuard;
 
     public OwnerService(OwnerRepository ownerRepository,
                         PetRepository petRepository,
-                        PetService petService) {
+                        PetService petService,
+                        ClinicAccessGuard clinicAccessGuard) {
         this.ownerRepository = ownerRepository;
         this.petRepository = petRepository;
         this.petService = petService;
+        this.clinicAccessGuard = clinicAccessGuard;
     }
 
     public List<OwnerDTO> findAll() {
         return ownerRepository.findAllByOrderByIdAsc().stream()
                 .map(this::toDTO)
                 .toList();
+    }
+
+    public List<OwnerDTO> findAllScoped(Authentication auth) {
+        if (auth != null && clinicAccessGuard.isOwnerRole(auth) && !clinicAccessGuard.isManagerOrReader(auth)) {
+            Long ownerId = clinicAccessGuard.getAuthenticatedOwnerId(auth);
+            if (ownerId == null) {
+                return List.of();
+            }
+            return ownerRepository.findByIdOrderByIdAsc(ownerId).stream()
+                    .map(this::toDTO)
+                    .toList();
+        }
+        return findAll();
     }
 
     public OwnerDetailDTO findById(Long id) {

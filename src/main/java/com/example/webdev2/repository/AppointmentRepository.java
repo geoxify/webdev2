@@ -24,6 +24,11 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     @Query("SELECT a FROM Appointment a JOIN FETCH a.pet p LEFT JOIN FETCH p.owner JOIN FETCH a.veterinarian WHERE p.id = :petId ORDER BY a.appointmentDate DESC")
     List<Appointment> findByPetIdWithDetails(@Param("petId") Long petId);
 
+    @Query("SELECT a FROM Appointment a JOIN FETCH a.pet p LEFT JOIN FETCH p.owner o JOIN FETCH a.veterinarian WHERE o.id = :ownerId ORDER BY a.appointmentDate ASC")
+    List<Appointment> findByOwnerIdWithDetails(@Param("ownerId") Long ownerId);
+
+    boolean existsByIdAndPetOwnerId(Long id, Long ownerId);
+
     boolean existsByPetId(Long petId);
 
     boolean existsByVeterinarianIdAndAppointmentDateAndStatus(Long veterinarianId, LocalDateTime appointmentDate, String status);

@@ -13,10 +13,13 @@ import com.example.webdev2.repository.AppointmentRepository;
 import com.example.webdev2.repository.OwnerRepository;
 import com.example.webdev2.repository.PetRepository;
 import com.example.webdev2.repository.VaccinationRecordRepository;
+import com.example.webdev2.security.ClinicAccessGuard;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,15 +44,18 @@ public class PetService {
     private final OwnerRepository ownerRepository;
     private final VaccinationRecordRepository vaccinationRecordRepository;
     private final AppointmentRepository appointmentRepository;
+    private final ClinicAccessGuard clinicAccessGuard;
 
     public PetService(PetRepository petRepository,
                       OwnerRepository ownerRepository,
                       VaccinationRecordRepository vaccinationRecordRepository,
-                      AppointmentRepository appointmentRepository) {
+                      AppointmentRepository appointmentRepository,
+                      ClinicAccessGuard clinicAccessGuard) {
         this.petRepository = petRepository;
         this.ownerRepository = ownerRepository;
         this.vaccinationRecordRepository = vaccinationRecordRepository;
         this.appointmentRepository = appointmentRepository;
+        this.clinicAccessGuard = clinicAccessGuard;
     }
 
     /**
@@ -69,6 +75,10 @@ public class PetService {
     }
 
     public Page<PetDTO> findAll(int page, int size, String sort, String direction, String species) {
+        return findAllScoped(page, size, sort, direction, species, null);
+    }
+
+    public Page<PetDTO> findAllScoped(int page, int size, String sort, String direction, String species, Authentication auth) {
         int safePage = Math.max(0, page);
         int cappedSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
 
@@ -91,6 +101,17 @@ public class PetService {
 
         Sort.Direction sortDirection = Sort.Direction.fromString(effectiveDirection);
         Pageable pageable = PageRequest.of(safePage, cappedSize, Sort.by(sortDirection, sortField));
+
+        if (auth != null && clinicAccessGuard.isOwnerRole(auth) && !clinicAccessGuard.isManagerOrReader(auth)) {
+            Long ownerId = clinicAccessGuard.getAuthenticatedOwnerId(auth);
+            if (ownerId == null) {
+                return Page.empty(pageable);
+            }
+            if (species != null && !species.isBlank()) {
+                return petRepository.findByOwnerIdAndSpeciesIgnoreCase(ownerId, species.trim(), pageable).map(this::toDTO);
+            }
+            return petRepository.findByOwnerId(ownerId, pageable).map(this::toDTO);
+        }
 
         if (species != null && !species.isBlank()) {
             return petRepository.findBySpeciesIgnoreCase(species.trim(), pageable).map(this::toDTO);
@@ -151,10 +172,25 @@ public class PetService {
 
     @Transactional
     public PetDTO patch(Long id, UpdatePetRequest request) {
+        return patch(id, request, null);
+    }
+
+    @Transactional
+    public PetDTO patch(Long id, UpdatePetRequest request, Authentication auth) {
         Pet current = petRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
         if (request == null) {
             throw new IllegalArgumentException("Request body is required.");
+        }
+
+        boolean isOwnerOnly = auth != null
+                && clinicAccessGuard.isOwnerRole(auth)
+                && !clinicAccessGuard.isManager(auth);
+        if (isOwnerOnly) {
+            Long principalOwnerId = clinicAccessGuard.getAuthenticatedOwnerId(auth);
+            if (request.getOwnerId() != null && !request.getOwnerId().equals(principalOwnerId)) {
+                throw new AccessDeniedException("Pet owners cannot reassign a pet to another owner.");
+            }
         }
 
         if (request.getMicrochipNumber() != null) {
@@ -208,6 +244,14 @@ public class PetService {
     }
 
     public List<String> getAllSpecies() {
+        return petRepository.findAllSpecies();
+    }
+
+    public List<String> getAllSpeciesScoped(Authentication auth) {
+        if (auth != null && clinicAccessGuard.isOwnerRole(auth) && !clinicAccessGuard.isManagerOrReader(auth)) {
+            Long ownerId = clinicAccessGuard.getAuthenticatedOwnerId(auth);
+            return ownerId != null ? petRepository.findAllSpeciesByOwnerId(ownerId) : List.of();
+        }
         return petRepository.findAllSpecies();
     }
 

@@ -19,12 +19,21 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
 
     boolean existsByOwnerId(Long ownerId);
 
+    boolean existsByIdAndOwnerId(Long id, Long ownerId);
+
     List<Pet> findBySpeciesIgnoreCase(String species);
 
     Page<Pet> findBySpeciesIgnoreCase(String species, Pageable pageable);
+
+    Page<Pet> findByOwnerId(Long ownerId, Pageable pageable);
+
+    Page<Pet> findByOwnerIdAndSpeciesIgnoreCase(Long ownerId, String species, Pageable pageable);
 
     List<Pet> findByNameContainingIgnoreCase(String keyword);
 
     @Query("SELECT DISTINCT p.species FROM Pet p")
     List<String> findAllSpecies();
+
+    @Query("SELECT DISTINCT p.species FROM Pet p WHERE p.owner.id = :ownerId")
+    List<String> findAllSpeciesByOwnerId(Long ownerId);
 }
