@@ -85,4 +85,21 @@ class PetCrudIntegrationTest {
         mockMvc.perform(get("/api/pets/" + createdId))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    @DisplayName("Derived and JPQL query endpoints filter by species, name, and distinct species")
+    void testQueryEndpoints() throws Exception {
+        mockMvc.perform(get("/api/pets/species").param("name", "dog"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(3))))
+                .andExpect(jsonPath("$[*].species", everyItem(equalToIgnoringCase("Dog"))));
+
+        mockMvc.perform(get("/api/pets/search").param("keyword", "lu"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].name", hasItem("Luna")));
+
+        mockMvc.perform(get("/api/pets/species-list"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasItems("Dog", "Cat", "Parrot")));
+    }
 }
