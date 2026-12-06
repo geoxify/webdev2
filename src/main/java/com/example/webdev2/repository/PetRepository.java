@@ -17,6 +17,8 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
 
     boolean existsByMicrochipNumberIgnoreCaseAndIdNot(String microchipNumber, Long id);
 
+    boolean existsByOwnerId(Long ownerId);
+
     List<Pet> findBySpeciesIgnoreCase(String species);
 
     Page<Pet> findBySpeciesIgnoreCase(String species, Pageable pageable);

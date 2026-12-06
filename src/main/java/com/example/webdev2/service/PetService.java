@@ -5,9 +5,11 @@ import com.example.webdev2.dto.PetDTO;
 import com.example.webdev2.dto.UpdatePetRequest;
 import com.example.webdev2.dto.VaccinationRecordDTO;
 import com.example.webdev2.exception.DuplicateMicrochipException;
+import com.example.webdev2.exception.ResourceConflictException;
 import com.example.webdev2.exception.ResourceNotFoundException;
 import com.example.webdev2.model.Owner;
 import com.example.webdev2.model.Pet;
+import com.example.webdev2.repository.AppointmentRepository;
 import com.example.webdev2.repository.OwnerRepository;
 import com.example.webdev2.repository.PetRepository;
 import com.example.webdev2.repository.VaccinationRecordRepository;
@@ -38,13 +40,16 @@ public class PetService {
     private final PetRepository petRepository;
     private final OwnerRepository ownerRepository;
     private final VaccinationRecordRepository vaccinationRecordRepository;
+    private final AppointmentRepository appointmentRepository;
 
     public PetService(PetRepository petRepository,
                       OwnerRepository ownerRepository,
-                      VaccinationRecordRepository vaccinationRecordRepository) {
+                      VaccinationRecordRepository vaccinationRecordRepository,
+                      AppointmentRepository appointmentRepository) {
         this.petRepository = petRepository;
         this.ownerRepository = ownerRepository;
         this.vaccinationRecordRepository = vaccinationRecordRepository;
+        this.appointmentRepository = appointmentRepository;
     }
 
     /**
@@ -180,10 +185,14 @@ public class PetService {
 
     @Transactional
     public void deleteById(Long id) {
-        if (!petRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Pet", id);
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
+        if (appointmentRepository.existsByPetId(id)) {
+            throw new ResourceConflictException(
+                    "Cannot delete Pet #" + id + " (" + pet.getName()
+                    + ") because it has existing clinic appointment history.");
         }
-        petRepository.deleteById(id);
+        petRepository.delete(pet);
     }
 
     public List<PetDTO> getPetsBySpecies(String species) {
