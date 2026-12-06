@@ -57,7 +57,8 @@ class PetCrudIntegrationTest {
 
         mockMvc.perform(get("/api/pets"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(1))));
+                .andExpect(jsonPath("$.content", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.totalElements", greaterThanOrEqualTo(1)));
 
         mockMvc.perform(get("/api/pets/" + createdId))
                 .andExpect(status().isOk())

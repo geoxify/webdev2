@@ -1,6 +1,8 @@
 package com.example.webdev2.dto;
 
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 /**
  * Request DTO used by {@code PUT /api/pets/{id}} (full replacement) and
@@ -8,14 +10,25 @@ import jakarta.validation.constraints.Min;
  */
 public class UpdatePetRequest {
 
+    @Pattern(regexp = ".*\\S.*", message = "microchipNumber must not be blank")
+    @Size(min = 3, max = 50, message = "microchipNumber must be between 3 and 50 characters")
     private String microchipNumber;
+
+    @Pattern(regexp = ".*\\S.*", message = "name must not be blank")
+    @Size(max = 100, message = "name must not exceed 100 characters")
     private String name;
+
+    @Pattern(regexp = ".*\\S.*", message = "species must not be blank")
+    @Size(max = 50, message = "species must not exceed 50 characters")
     private String species;
+
+    @Size(max = 100, message = "breed must not exceed 100 characters")
     private String breed;
 
     @Min(value = 0, message = "age must be zero or positive")
     private Integer age;
 
+    @Min(value = 1, message = "ownerId must be a positive ID")
     private Long ownerId;
 
     public UpdatePetRequest() {

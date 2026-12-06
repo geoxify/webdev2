@@ -1,7 +1,7 @@
 package com.example.webdev2;
 
 import com.example.webdev2.controller.PetController;
-import com.example.webdev2.exception.RestExceptionHandler;
+import com.example.webdev2.exception.GlobalExceptionHandler;
 import com.example.webdev2.service.PetService;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +9,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -48,18 +50,20 @@ class PetRestApiMilestone3Test {
     }
 
     @Test
-    @DisplayName("Task 2: GET /api/pets returns 200 [] when no pets exist")
+    @DisplayName("Task 2: GET /api/pets returns 200 empty Page when no pets exist")
     void testGetAllReturnsEmptyArrayWhenNoRecords() throws Exception {
         PetService emptyService = mock(PetService.class);
-        when(emptyService.findAll()).thenReturn(List.of());
+        when(emptyService.findAll(0, 20, "id", "asc", null))
+                .thenReturn(new PageImpl<>(List.of(), PageRequest.of(0, 20), 0));
         MockMvc standalone = MockMvcBuilders
                 .standaloneSetup(new PetController(emptyService))
-                .setControllerAdvice(new RestExceptionHandler())
+                .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
 
         standalone.perform(get("/api/pets"))
                 .andExpect(status().isOk())
-                .andExpect(content().json("[]"));
+                .andExpect(jsonPath("$.content", hasSize(0)))
+                .andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test

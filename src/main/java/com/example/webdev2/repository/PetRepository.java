@@ -1,6 +1,8 @@
 package com.example.webdev2.repository;
 
 import com.example.webdev2.model.Pet;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -16,6 +18,8 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
     boolean existsByMicrochipNumberIgnoreCaseAndIdNot(String microchipNumber, Long id);
 
     List<Pet> findBySpeciesIgnoreCase(String species);
+
+    Page<Pet> findBySpeciesIgnoreCase(String species, Pageable pageable);
 
     List<Pet> findByNameContainingIgnoreCase(String keyword);
 

@@ -1,5 +1,6 @@
 package com.example.webdev2.service;
 
+import com.example.webdev2.exception.ResourceNotFoundException;
 import com.example.webdev2.model.Course;
 import com.example.webdev2.model.Enrollment;
 import com.example.webdev2.model.Student;
@@ -32,9 +33,9 @@ public class EnrollmentService {
     @Transactional
     public Enrollment enroll(Long studentId, Long courseId, String grade) {
         Student student = studentRepository.findById(studentId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found: " + studentId));
+                .orElseThrow(() -> new ResourceNotFoundException("Student", studentId));
         Course course = courseRepository.findById(courseId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found: " + courseId));
+                .orElseThrow(() -> new ResourceNotFoundException("Course", courseId));
 
         Enrollment enrollment = new Enrollment(student, course, LocalDate.now(), grade);
         student.getEnrollments().add(enrollment);

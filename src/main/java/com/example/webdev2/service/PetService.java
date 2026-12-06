@@ -4,23 +4,34 @@ import com.example.webdev2.dto.CreatePetRequest;
 import com.example.webdev2.dto.PetDTO;
 import com.example.webdev2.dto.UpdatePetRequest;
 import com.example.webdev2.exception.DuplicateMicrochipException;
+import com.example.webdev2.exception.ResourceNotFoundException;
 import com.example.webdev2.model.Owner;
 import com.example.webdev2.model.Pet;
 import com.example.webdev2.repository.OwnerRepository;
 import com.example.webdev2.repository.PetRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 
 /**
  * Service layer for veterinary clinic pets. Handles business validation, uniqueness checks,
- * persistence, and entity-to-DTO mapping so JPA entities never cross into REST controller responses.
+ * pagination/filtering, persistence, and entity-to-DTO mapping so JPA entities never cross
+ * into REST controller responses.
  */
 @Service
 @Transactional(readOnly = true)
 public class PetService {
+
+    public static final int MAX_PAGE_SIZE = 100;
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "id", "microchipNumber", "name", "species", "breed", "age"
+    );
 
     private final PetRepository petRepository;
     private final OwnerRepository ownerRepository;
@@ -46,14 +57,40 @@ public class PetService {
         );
     }
 
-    public List<PetDTO> findAll() {
-        return petRepository.findAll().stream()
-                .map(this::toDTO)
-                .toList();
+    public Page<PetDTO> findAll(int page, int size, String sort, String direction, String species) {
+        int safePage = Math.max(0, page);
+        int cappedSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+
+        String sortField = (sort == null || sort.isBlank()) ? "id" : sort.trim();
+        String effectiveDirection = (direction == null || direction.isBlank()) ? "asc" : direction.trim();
+
+        // Support Spring-style "?sort=name,asc" in addition to "?sort=name&direction=asc".
+        if (sortField.contains(",")) {
+            String[] parts = sortField.split(",", 2);
+            sortField = parts[0].trim();
+            if (parts.length > 1 && !parts[1].isBlank()) {
+                effectiveDirection = parts[1].trim();
+            }
+        }
+
+        if (!ALLOWED_SORT_FIELDS.contains(sortField)) {
+            throw new IllegalArgumentException(
+                    "Invalid sort field '" + sortField + "'. Allowed fields: " + ALLOWED_SORT_FIELDS);
+        }
+
+        Sort.Direction sortDirection = Sort.Direction.fromString(effectiveDirection);
+        Pageable pageable = PageRequest.of(safePage, cappedSize, Sort.by(sortDirection, sortField));
+
+        if (species != null && !species.isBlank()) {
+            return petRepository.findBySpeciesIgnoreCase(species.trim(), pageable).map(this::toDTO);
+        }
+        return petRepository.findAll(pageable).map(this::toDTO);
     }
 
-    public Optional<PetDTO> findById(Long id) {
-        return petRepository.findById(id).map(this::toDTO);
+    public PetDTO findById(Long id) {
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
+        return toDTO(pet);
     }
 
     @Transactional
@@ -79,11 +116,9 @@ public class PetService {
     }
 
     @Transactional
-    public Optional<PetDTO> update(Long id, UpdatePetRequest request) {
-        Optional<Pet> existing = petRepository.findById(id);
-        if (existing.isEmpty()) {
-            return Optional.empty();
-        }
+    public PetDTO update(Long id, UpdatePetRequest request) {
+        Pet current = petRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
         if (request == null) {
             throw new IllegalArgumentException("Request body is required.");
         }
@@ -93,7 +128,6 @@ public class PetService {
             throw new DuplicateMicrochipException(microchip);
         }
 
-        Pet current = existing.get();
         current.setMicrochipNumber(microchip);
         current.setName(requireNonBlank(request.getName(), "name"));
         current.setSpecies(requireNonBlank(request.getSpecies(), "species"));
@@ -101,20 +135,17 @@ public class PetService {
         current.setAge(validateAge(request.getAge()));
         current.setOwner(resolveOwner(request.getOwnerId()));
 
-        return Optional.of(toDTO(petRepository.save(current)));
+        return toDTO(petRepository.save(current));
     }
 
     @Transactional
-    public Optional<PetDTO> patch(Long id, UpdatePetRequest request) {
-        Optional<Pet> existing = petRepository.findById(id);
-        if (existing.isEmpty()) {
-            return Optional.empty();
-        }
+    public PetDTO patch(Long id, UpdatePetRequest request) {
+        Pet current = petRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
         if (request == null) {
             throw new IllegalArgumentException("Request body is required.");
         }
 
-        Pet current = existing.get();
         if (request.getMicrochipNumber() != null) {
             String microchip = requireNonBlank(request.getMicrochipNumber(), "microchipNumber");
             if (petRepository.existsByMicrochipNumberIgnoreCaseAndIdNot(microchip, id)) {
@@ -138,16 +169,15 @@ public class PetService {
             current.setOwner(resolveOwner(request.getOwnerId()));
         }
 
-        return Optional.of(toDTO(petRepository.save(current)));
+        return toDTO(petRepository.save(current));
     }
 
     @Transactional
-    public boolean deleteById(Long id) {
+    public void deleteById(Long id) {
         if (!petRepository.existsById(id)) {
-            return false;
+            throw new ResourceNotFoundException("Pet", id);
         }
         petRepository.deleteById(id);
-        return true;
     }
 
     public List<PetDTO> getPetsBySpecies(String species) {
@@ -185,7 +215,7 @@ public class PetService {
             return null;
         }
         return ownerRepository.findById(ownerId)
-                .orElseThrow(() -> new IllegalArgumentException("Owner with ID " + ownerId + " was not found."));
+                .orElseThrow(() -> new ResourceNotFoundException("Owner", ownerId));
     }
 
     private static String requireNonBlank(String value, String fieldName) {

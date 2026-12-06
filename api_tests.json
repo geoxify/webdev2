@@ -1,0 +1,553 @@
+{
+  "info": {
+    "_postman_id": "a71e0d1d-137f-41ab-bb99-528a9c43a589",
+    "name": "Week11 - Geoff Benedict P. Cariño API",
+    "description": "Capstone Milestone 3 REST API test collection covering CRUD happy paths, Bean Validation (400), ResourceNotFoundException (404), CORS preflight, pagination, species filtering, and max page size capping.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "createdPetId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Pet (Happy Path - 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Location header is present', function () {",
+              "    pm.response.to.have.header('Location');",
+              "});",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('createdPetId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"microchipNumber\": \"MC-POSTMAN-2026\",\n  \"name\": \"Mochi\",\n  \"species\": \"Cat\",\n  \"breed\": \"Scottish Fold\",\n  \"age\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/pets",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"]
+        }
+      }
+    },
+    {
+      "name": "2. List Pets Paginated & Sorted (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response includes Page metadata and content', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('content').that.is.an('array');",
+              "    pm.expect(json).to.have.property('totalElements');",
+              "    pm.expect(json).to.have.property('totalPages');",
+              "    pm.expect(json.size).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets?page=0&size=5&sort=name,asc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "5" },
+            { "key": "sort", "value": "name,asc" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. List Pets Filtered by Species (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('All returned pets match species Dog', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.content.length).to.be.above(0);",
+              "    json.content.forEach(p => pm.expect(p.species.toLowerCase()).to.eql('dog'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets?species=Dog",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"],
+          "query": [
+            { "key": "species", "value": "Dog" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. List Pets Max Size Cap (size=999 -> 100)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Page size is capped at 100', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.size).to.be.at.most(100);",
+              "    pm.expect(json.size).to.eql(100);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets?size=999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"],
+          "query": [
+            { "key": "size", "value": "999" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Get Pet by ID (Happy Path - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Pet DTO fields returned', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('id');",
+              "    pm.expect(json).to.have.property('microchipNumber');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/{{createdPetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "{{createdPetId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Replace Pet via PUT (Happy Path - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Name updated via PUT', function () {",
+              "    pm.expect(pm.response.json().name).to.eql('Mochi Updated');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"microchipNumber\": \"MC-POSTMAN-2026\",\n  \"name\": \"Mochi Updated\",\n  \"species\": \"Cat\",\n  \"breed\": \"British Shorthair\",\n  \"age\": 3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/{{createdPetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "{{createdPetId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Partial Update Pet via PATCH (Happy Path - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Only age updated; name preserved', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.age).to.eql(4);",
+              "    pm.expect(json.name).to.eql('Mochi Updated');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 4\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/{{createdPetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "{{createdPetId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Get Pets by Species Endpoint (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/species?name=Dog",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "species"],
+          "query": [
+            { "key": "name", "value": "Dog" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Search Pets by Name (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/search?keyword=Luna",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "search"],
+          "query": [
+            { "key": "keyword", "value": "Luna" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. List Distinct Species (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/species-list",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "species-list"]
+        }
+      }
+    },
+    {
+      "name": "11. Delete Pet (Happy Path - 204)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 204 No Content', function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/{{createdPetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "{{createdPetId}}"]
+        }
+      }
+    },
+    {
+      "name": "12. Validation Error Test (400 with errors array)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('ErrorResponse includes errors array', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql(400);",
+              "    pm.expect(json).to.have.property('timestamp');",
+              "    pm.expect(json.errors).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"microchipNumber\": \"\",\n  \"name\": \"\",\n  \"species\": \"Dog\",\n  \"age\": -2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/pets",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"]
+        }
+      }
+    },
+    {
+      "name": "13. Not Found Error Test (404 ErrorResponse)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('ErrorResponse shape matches {status, message, timestamp, errors}', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.status).to.eql(404);",
+              "    pm.expect(json.message).to.include('999999');",
+              "    pm.expect(json).to.have.property('timestamp');",
+              "    pm.expect(json.errors).to.be.null;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/999999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "999999"]
+        }
+      }
+    },
+    {
+      "name": "14. CORS Preflight OPTIONS Check (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Access-Control-Allow-Origin matches http://localhost:3000', function () {",
+              "    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:3000');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Access-Control-Request-Method",
+            "value": "POST"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/pets",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets"]
+        }
+      }
+    },
+    {
+      "name": "15. Batch Register Pets (Happy Path - 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"microchipNumber\": \"MC-BATCH-PM-01\",\n    \"name\": \"Koda\",\n    \"species\": \"Dog\",\n    \"breed\": \"Husky\",\n    \"age\": 2\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/pets/batch",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "pets", "batch"]
+        }
+      }
+    },
+    {
+      "name": "16. Enroll Student (Validation 400 / Not Found 404 / Happy Path 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns expected status code (201, 404, or 409)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 404, 409]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"grade\": \"1.25\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/enrollments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "enrollments"]
+        }
+      }
+    }
+  ]
+}
