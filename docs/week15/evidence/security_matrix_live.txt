@@ -1,0 +1,48 @@
+=== PRE-CHECK: BCrypt Password Storage in MySQL vetclinic_db.clinic_user (Redacted Prefix) ===
++----+----------------+---------------+----------+--------------+----------+---------+
+| id | username       | bcrypt_prefix | hash_len | role         | owner_id | enabled |
++----+----------------+---------------+----------+--------------+----------+---------+
+|  1 | clinic_manager | $2a$12$       |       60 | ROLE_MANAGER |     NULL |       1 |
+|  2 | clinic_reader  | $2a$12$       |       60 | ROLE_READER  |     NULL |       1 |
+|  3 | owner_carlos   | $2a$12$       |       60 | ROLE_OWNER   |        1 |       1 |
++----+----------------+---------------+----------+--------------+----------+---------+
+
+=== SCENARIO 1: Anonymous Protected Read Denied (GET /api/pets) ===
+HTTP Status: 401 | Content-Type: application/json; charset=UTF-8
+Body: {"status":401,"message":"Authentication required. Please sign in to continue.","timestamp":"2026-12-06T12:39:01.808503400Z","errors":null}
+
+=== SCENARIO 3: Invalid Password Denied (POST /api/auth/login) ===
+HTTP Status: 401
+Body: {"status":401,"message":"Invalid username or password.","timestamp":"2026-12-06T12:39:02.783786500Z","errors":null}
+
+=== SCENARIO 2 & 4: Valid READER Login & Permitted Reads ===
+Login Status: 200 | User: {"id":2,"username":"clinic_reader","displayName":"Clinic Viewer (Read-Only)","role":"ROLE_READER","ownerId":null}
+GET /api/pets Status: 200 | GET /api/reports/workload Status: 200
+
+=== SCENARIO 5: Read-Only Role (ROLE_READER) Mutation Denied With Valid CSRF ===
+POST /api/pets Status: 403 | DB pet count before=6, after=6
+Body: {"status":403,"message":"Access denied: your account does not have permission for this resource or action.","timestamp":"2026-12-06T12:39:03.299417100Z","errors":null}
+
+=== SCENARIO 7: Valid MANAGER Session Missing CSRF Token Denied ===
+POST /api/pets (no X-CSRF-TOKEN) Status: 403 | DB pet count before=6, after=6
+Body: {"status":403,"message":"Invalid or missing CSRF token. Refresh your session security token and retry.","timestamp":"2026-12-06T12:39:03.668025200Z","errors":null}
+
+=== SCENARIO 6: Authorized MANAGER Mutation With Valid CSRF & Runtime vetclinic_app DB Persistence ===
+POST /api/pets Status: 201 | Created ID: 10
++----+------------------+------+---------+------+----------+
+| id | microchip_number | name | species | age  | owner_id |
++----+------------------+------+---------+------+----------+
+| 10 | MC-F3-LIVE-01    | Kiko | Dog     |    2 |        1 |
++----+------------------+------+---------+------+----------+
+PATCH /api/pets/10 Status: 200 | Body: {"id":10,"microchipNumber":"MC-F3-LIVE-01","name":"Kiko","species":"Dog","breed":"Aspin","age":3,"ownerId":1}
+DELETE /api/pets/10 Status: 204
+
+=== SCENARIO 8: Logout Invalidates Session ===
+POST /api/auth/logout Status: 200 | Body: {"message":"Signed out successfully."}
+GET /api/pets with logged-out session Status: 401 | Body: {"status":401,"message":"Authentication required. Please sign in to continue.","timestamp":"2026-12-06T12:39:03.952617800Z","errors":null}
+
+=== SCENARIO 9: ROLE_OWNER Object-Ownership & JSON Tampering Denial ===
+Login Status: 200 | User: {"id":3,"username":"owner_carlos","displayName":"Carlos Mendoza (Owner Portal)","role":"ROLE_OWNER","ownerId":1}
+GET /api/owners/1 (own) Status: 200
+GET /api/owners/2 (other owner) Status: 403 | Body: {"status":403,"message":"Access denied: your account does not have permission for this resource or action.","timestamp":"2026-12-06T12:39:04.273610300Z","errors":null}
+PATCH /api/pets/1 with forged ownerId=2 Status: 403 | Body: {"status":403,"message":"Access denied: your account does not have permission for this resource or action.","timestamp":"2026-12-06T12:39:04.297910600Z","errors":null}

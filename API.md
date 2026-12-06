@@ -596,3 +596,27 @@ Returns all `VaccinationRecordDTO` entries for the specified pet, or `404 Not Fo
 `PATCH /api/appointments/{id}/cancel`
 
 - **Responses:** `200 OK` (`AppointmentDTO` with `status="CANCELLED"`), `404 Not Found`, `409 Conflict` (if already `COMPLETED` or `CANCELLED`).
+
+---
+
+## Week 15 Authentication, CSRF & Reports (F3)
+
+All `/api/pets/**`, `/api/owners/**`, `/api/appointments/**`, `/api/veterinarians`, `/api/reports/**`, and `/api/auth/me` endpoints now require an authenticated `HttpSession` (`401 Unauthorized` JSON when anonymous), and all mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) require a valid `X-CSRF-TOKEN` header (`403 Forbidden` JSON when missing or invalid).
+
+### 20. Fetch CSRF Token
+
+`GET /api/auth/csrf` *(public)*
+
+- **Response (`200 OK`):** `{ "headerName": "X-CSRF-TOKEN", "parameterName": "_csrf", "token": "..." }`
+
+### 21. Session Sign-In & Sign-Out
+
+- **`POST /api/auth/login`** *(CSRF-protected)* — Request `{ "username": "...", "password": "..." }` → `200 OK` `CurrentUserDTO` (`id`, `username`, `displayName`, `role`, `ownerId`; never returns `passwordHash`) or `401 Unauthorized` `ErrorResponse`. Rotates session ID and CSRF token on success.
+- **`POST /api/auth/logout`** *(CSRF-protected)* → `200 OK` `{ "message": "Signed out successfully." }`, invalidating the `HttpSession` and clearing `JSESSIONID`.
+- **`GET /api/auth/me`** *(authenticated)* → `200 OK` `CurrentUserDTO` or `401 Unauthorized` `ErrorResponse`.
+
+### 22. Veterinarian Workload Report (`ROLE_MANAGER`, `ROLE_READER`)
+
+`GET /api/reports/workload`
+
+- **Responses:** `200 OK` `List<VeterinarianWorkloadDTO>`, `401 Unauthorized` (anonymous), `403 Forbidden` (`ROLE_OWNER`).
