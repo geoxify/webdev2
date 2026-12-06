@@ -3,6 +3,7 @@ package com.example.webdev2.controller;
 import com.example.webdev2.dto.CreatePetRequest;
 import com.example.webdev2.dto.PetDTO;
 import com.example.webdev2.dto.UpdatePetRequest;
+import com.example.webdev2.dto.VaccinationRecordDTO;
 import com.example.webdev2.service.PetService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -43,6 +44,11 @@ public class PetController {
     @GetMapping("/{id}")
     public ResponseEntity<PetDTO> getPetById(@PathVariable Long id) {
         return ResponseEntity.ok(petService.findById(id));
+    }
+
+    @GetMapping("/{id}/vaccinations")
+    public ResponseEntity<List<VaccinationRecordDTO>> getPetVaccinations(@PathVariable Long id) {
+        return ResponseEntity.ok(petService.findVaccinationsByPetId(id));
     }
 
     @PostMapping

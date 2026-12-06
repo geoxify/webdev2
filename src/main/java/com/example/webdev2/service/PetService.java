@@ -3,12 +3,14 @@ package com.example.webdev2.service;
 import com.example.webdev2.dto.CreatePetRequest;
 import com.example.webdev2.dto.PetDTO;
 import com.example.webdev2.dto.UpdatePetRequest;
+import com.example.webdev2.dto.VaccinationRecordDTO;
 import com.example.webdev2.exception.DuplicateMicrochipException;
 import com.example.webdev2.exception.ResourceNotFoundException;
 import com.example.webdev2.model.Owner;
 import com.example.webdev2.model.Pet;
 import com.example.webdev2.repository.OwnerRepository;
 import com.example.webdev2.repository.PetRepository;
+import com.example.webdev2.repository.VaccinationRecordRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -35,10 +37,14 @@ public class PetService {
 
     private final PetRepository petRepository;
     private final OwnerRepository ownerRepository;
+    private final VaccinationRecordRepository vaccinationRecordRepository;
 
-    public PetService(PetRepository petRepository, OwnerRepository ownerRepository) {
+    public PetService(PetRepository petRepository,
+                      OwnerRepository ownerRepository,
+                      VaccinationRecordRepository vaccinationRecordRepository) {
         this.petRepository = petRepository;
         this.ownerRepository = ownerRepository;
+        this.vaccinationRecordRepository = vaccinationRecordRepository;
     }
 
     /**
@@ -194,6 +200,20 @@ public class PetService {
 
     public List<String> getAllSpecies() {
         return petRepository.findAllSpecies();
+    }
+
+    public List<VaccinationRecordDTO> findVaccinationsByPetId(Long petId) {
+        if (!petRepository.existsById(petId)) {
+            throw new ResourceNotFoundException("Pet", petId);
+        }
+        return vaccinationRecordRepository.findByPetId(petId).stream()
+                .map(record -> new VaccinationRecordDTO(
+                        record.getId(),
+                        record.getVaccineName(),
+                        record.getVaccinationDate(),
+                        petId
+                ))
+                .toList();
     }
 
     @Transactional
