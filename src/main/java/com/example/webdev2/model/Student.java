@@ -6,16 +6,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Student entity (Task 2 Part 1: direct {@code @ManyToMany} owning side with {@code @JoinTable}).
+ * Student entity mapped via {@link Enrollment} association entity (Task 2 Part 2).
  */
 @Entity
 @Table(name = "students")
@@ -31,13 +29,8 @@ public class Student {
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-            name = "student_course",
-            joinColumns = @JoinColumn(name = "student_id"),
-            inverseJoinColumns = @JoinColumn(name = "course_id")
-    )
-    private Set<Course> courses = new HashSet<>();
+    @OneToMany(mappedBy = "student", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    private List<Enrollment> enrollments = new ArrayList<>();
 
     public Student() {
     }
@@ -45,11 +38,6 @@ public class Student {
     public Student(String studentNumber, String fullName) {
         this.studentNumber = studentNumber;
         this.fullName = fullName;
-    }
-
-    public void enrollCourse(Course course) {
-        courses.add(course);
-        course.getStudents().add(this);
     }
 
     public Long getId() {
@@ -76,12 +64,12 @@ public class Student {
         this.fullName = fullName;
     }
 
-    public Set<Course> getCourses() {
-        return courses;
+    public List<Enrollment> getEnrollments() {
+        return enrollments;
     }
 
-    public void setCourses(Set<Course> courses) {
-        this.courses = courses;
+    public void setEnrollments(List<Enrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 
     @Override

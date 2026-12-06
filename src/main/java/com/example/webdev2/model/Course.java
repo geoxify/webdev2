@@ -1,18 +1,19 @@
 package com.example.webdev2.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Course entity (Task 2 Part 1: inverse side of direct {@code @ManyToMany}).
+ * Course entity mapped via {@link Enrollment} association entity (Task 2 Part 2).
  */
 @Entity
 @Table(name = "courses")
@@ -28,8 +29,8 @@ public class Course {
     @Column(nullable = false, length = 120)
     private String title;
 
-    @ManyToMany(mappedBy = "courses")
-    private Set<Student> students = new HashSet<>();
+    @OneToMany(mappedBy = "course", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Enrollment> enrollments = new ArrayList<>();
 
     public Course() {
     }
@@ -63,12 +64,12 @@ public class Course {
         this.title = title;
     }
 
-    public Set<Student> getStudents() {
-        return students;
+    public List<Enrollment> getEnrollments() {
+        return enrollments;
     }
 
-    public void setStudents(Set<Student> students) {
-        this.students = students;
+    public void setEnrollments(List<Enrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 
     @Override
