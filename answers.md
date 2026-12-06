@@ -1,381 +1,479 @@
-# WEBDEV2 — Week 9 Lab Answers
+# WEBDEV2 — Week 10 Lab Answers
 
 Name: Geoff Benedict P. Cariño
 Student ID: 2511028
 GitHub repo: https://github.com/geoxify/webdev2
 Date submitted: 2026-12-06
 
-> **Environment Note:** All Week 9 work lives on the `week9` branch (created from `week8`) at the repository root and runs against MySQL (`jdbc:mysql://localhost:3306/webdev2_week9`) with `spring.jpa.show-sql=true` and `logging.level.org.hibernate.SQL=DEBUG`.
-
 ---
 
-## Task 1 — One-to-One + One-to-Many Mappings
+## Task 1 — URL Design & Controller Skeleton
 
-**Approach / explanation:**
-For the bidirectional 1:1 relationship, `User` (`app_users`) is the owning side holding `@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)` and `@JoinColumn(name = "profile_id")`, while `UserProfile` (`user_profiles`) is the inverse side using `@OneToOne(mappedBy = "profile")` with `User.assignProfile(...)` keeping both references synchronized. For the bidirectional 1:N relationship, `Employee` (`employees`) is the owning side with `@ManyToOne(fetch = FetchType.LAZY)` and `@JoinColumn(name = "department_id", nullable = false)`, while `Department` (`departments`) is the inverse side using `@OneToMany(mappedBy = "department", ...)` and `addEmployee()` / `removeEmployee()` helper methods that update both `employees` and `employee.department`.
+**URL design table (method, path, expected status codes):**
 
-**Code / endpoint(s) used (if applicable):**
+| HTTP Method | URL Path | Expected Status Codes |
+|---|---|---|
+| GET | `/api/pets` | `200` |
+| GET | `/api/pets/{id}` | `200`, `404` |
+| POST | `/api/pets` | `201`, `400`, `409` |
+| PUT | `/api/pets/{id}` | `200`, `404`, `400`, `409` |
+| PATCH | `/api/pets/{id}` | `200`, `404`, `400`, `409` |
+| DELETE | `/api/pets/{id}` | `204`, `404` |
+
+**Controller skeleton code:**
 ```java
-// User.java (owning side of 1:1)
-@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-@JoinColumn(name = "profile_id")
-private UserProfile profile;
+package com.example.webdev2.controller;
 
-public void setProfile(UserProfile profile) {
-    this.profile = profile;
-    if (profile != null && profile.getUser() != this) {
-        profile.setUser(this);
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/pets")
+public class PetController {
+
+    @GetMapping
+    public ResponseEntity<?> getAllPets() {
+        return null;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getPetById(@PathVariable Long id) {
+        return null;
+    }
+
+    @PostMapping
+    public ResponseEntity<?> createPet(@RequestBody Object request) {
+        return null;
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updatePet(@PathVariable Long id, @RequestBody Object request) {
+        return null;
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<?> patchPet(@PathVariable Long id, @RequestBody Object request) {
+        return null;
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePet(@PathVariable Long id) {
+        return null;
     }
 }
-
-public void assignProfile(UserProfile profile) {
-    setProfile(profile);
-}
-
-// UserProfile.java (inverse side of 1:1)
-@OneToOne(mappedBy = "profile")
-private User user;
 ```
 
-```java
-// Department.java (inverse side of 1:N; refined in Task 4 to PERSIST/MERGE)
-@OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
-private List<Employee> employees = new ArrayList<>();
-
-public void addEmployee(Employee employee) {
-    employees.add(employee);
-    employee.setDepartment(this);
-}
-
-public void removeEmployee(Employee employee) {
-    employees.remove(employee);
-    employee.setDepartment(null);
-}
-
-// Employee.java (owning side of 1:N)
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "department_id", nullable = false)
-private Department department;
-```
-
-**Evidence (screenshot filename, request/response sample, or file reference in this folder):**
-Running `Task1MappingTest` (`./mvnw.cmd test -Dtest=Task1MappingTest`) persisted `Department` + `Employee`s and `User` + `UserProfile`, then read linked records back via `findAll()`:
+**Evidence (screenshot filename or curl output):**
 ```text
-Hibernate: insert into departments (location,name) values (?,?)
-Hibernate: insert into employees (department_id,email,name,role) values (?,?,?,?)
-Hibernate: insert into employees (department_id,email,name,role) values (?,?,?,?)
-Hibernate: select d1_0.id,d1_0.location,d1_0.name from departments d1_0
-Hibernate: select e1_0.id,e1_0.department_id,e1_0.email,e1_0.name,e1_0.role from employees e1_0
-INFO ... Task1MappingTest : Task 1 1:N findAll departments=[Department{id=1, name='Clinic Operations', location='Building A'}], employees=[Employee{id=1, name='Alice Santos', role='Receptionist', email='alice@vetclinic.local'}, Employee{id=2, name='Marco Reyes', role='Vet Tech', email='marco@vetclinic.local'}]
-Hibernate: insert into user_profiles (bio,full_name,phone_number) values (?,?,?)
-Hibernate: insert into app_users (created_at,email,profile_id,username) values (?,?,?,?)
-INFO ... Task1MappingTest : Task 1 1:1 saved user=User{id=2, username='geoxify_t1', email='geoff@example.com', createdAt=2026-12-06T18:49:22.937926200}, profile=UserProfile{id=1, fullName='Geoff Cariño', phoneNumber='09171234567'}
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+$ curl.exe -i http://localhost:8080/api/pets
+HTTP/1.1 200 
+Content-Length: 0
+Date: Sun, 06 Dec 2026 10:59:15 GMT
 ```
 
 **Reflection question:**
-_Which entity owns the `Department`–`Employee` relationship and why, and what value must `mappedBy` contain?_
+_Why do REST URLs use plural nouns (`/api/students`) rather than verb phrases (`/api/getStudents`), and what role does the HTTP method play?_
 
 Your answer:
-`Employee` owns the `Department`–`Employee` relationship because in a relational database the many side (`employees` table) holds the foreign key column (`department_id`), so `Employee` declares `@JoinColumn(name = "department_id", nullable = false)` and is what Hibernate reads/writes to persist the FK. On `Department`, `mappedBy` must contain `"department"` — the exact Java field name on the `Employee` entity, not the database column name (`department_id`).
+REST models endpoints around **resources** (things/collections such as `/api/pets` or `/api/students`) rather than RPC actions, so plural nouns identify the target collection consistently across every operation while `{id}` identifies a single item inside that collection. The **HTTP method** (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) supplies the verb/action semantics, telling the client, server, and intermediaries (caches, proxies) whether the request is a safe read, creation, full replacement, partial update, or deletion.
 
 ---
 
-## Task 2 — Many-to-Many Join Table + Association Entity
+## Task 2 — GET Endpoints — List & Get by ID
 
 **Approach / explanation:**
-In Part 1 (commit `0604cde`), I implemented a direct `@ManyToMany` between `Student` and `Course` using `@JoinTable(name = "student_course", joinColumns = @JoinColumn(name = "student_id"), inverseJoinColumns = @JoinColumn(name = "course_id"))` on `Student` and `mappedBy = "courses"` on `Course`. Because a direct `@ManyToMany` cannot hold relationship attributes such as `enrollmentDate` or `grade`, I replaced it in Part 2 (commit `d51ded1`) with an explicit `Enrollment` association entity containing `@ManyToOne` links to `Student` and `Course` plus `@UniqueConstraint(name = "uk_student_course", columnNames = {"student_id", "course_id"})`.
+`GET /api/pets` calls `petService.findAll()`, which streams all `Pet` entities through `toDTO()` and returns `ResponseEntity.ok(...)` with `200 OK` (returning an empty JSON array `[]` when no records exist, never `404`). `GET /api/pets/{id}` calls `petService.findById(id)` returning an `Optional<PetDTO>` and maps it via `.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build())`. Unlike the `Pet` JPA entity, `PetDTO` exposes only safe scalar attributes (`id`, `microchipNumber`, `name`, `species`, `breed`, `age`, `ownerId`) and excludes JPA relationship fields and collections (`owner`, `vaccinationRecords`, `appointments`).
 
-**Code / endpoint(s) used (if applicable):**
+**`PetDTO` class code:**
 ```java
-// Part 1: Basic @ManyToMany with @JoinTable (commit 0604cde)
-@ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-@JoinTable(
-        name = "student_course",
-        joinColumns = @JoinColumn(name = "student_id"),
-        inverseJoinColumns = @JoinColumn(name = "course_id")
-)
-private Set<Course> courses = new HashSet<>();
+package com.example.webdev2.dto;
 
-// Course.java (Part 1)
-@ManyToMany(mappedBy = "courses")
-private Set<Student> students = new HashSet<>();
-```
+public class PetDTO {
 
-```java
-// Part 2: Enrollment.java (Association Entity with uk_student_course)
-@Entity
-@Table(
-        name = "enrollment",
-        uniqueConstraints = @UniqueConstraint(
-                name = "uk_student_course",
-                columnNames = {"student_id", "course_id"}
-        )
-)
-public class Enrollment {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String microchipNumber;
+    private String name;
+    private String species;
+    private String breed;
+    private Integer age;
+    private Long ownerId;
 
-    @Column(name = "enrollment_date", nullable = false)
-    private LocalDate enrollmentDate;
+    public PetDTO() {
+    }
 
-    @Column(length = 10)
-    private String grade;
+    public PetDTO(Long id, String microchipNumber, String name, String species, String breed, Integer age, Long ownerId) {
+        this.id = id;
+        this.microchipNumber = microchipNumber;
+        this.name = name;
+        this.species = species;
+        this.breed = breed;
+        this.age = age;
+        this.ownerId = ownerId;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "student_id", nullable = false)
-    private Student student;
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "course_id", nullable = false)
-    private Course course;
+    public String getMicrochipNumber() { return microchipNumber; }
+    public void setMicrochipNumber(String microchipNumber) { this.microchipNumber = microchipNumber; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getSpecies() { return species; }
+    public void setSpecies(String species) { this.species = species; }
+
+    public String getBreed() { return breed; }
+    public void setBreed(String breed) { this.breed = breed; }
+
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
+
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
 }
-
-// Student.java & Course.java (Part 2)
-// Student: @OneToMany(mappedBy = "student", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
-// Course:  @OneToMany(mappedBy = "course", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-```
-Endpoint: `POST /api/enrollments` (`EnrollmentController.enroll` -> `EnrollmentService.enroll`, returning `201 Created` on success and `409 Conflict` when `DataIntegrityViolationException` is thrown).
-
-**Evidence (screenshot filename, request/response sample, or file reference in this folder):**
-Part 1 `student_course` schema & insert SQL (`Task2JoinTableTest` + MySQL `DESCRIBE student_course`):
-```text
-Field       Type    Null  Key  Default  Extra
-student_id  bigint  NO    PRI  NULL
-course_id   bigint  NO    PRI  NULL
-
-Hibernate: insert into student_course (student_id,course_id) values (?,?)
-Hibernate: insert into student_course (student_id,course_id) values (?,?)
 ```
 
-Part 2 `enrollment` schema (`DESCRIBE enrollment`) and `Task2EnrollmentTest` proving successful enroll (`201`) + rejected duplicate (`DataIntegrityViolationException` / `409 Conflict`):
-```text
-Field            Type         Null  Key  Default  Extra
-id               bigint       NO    PRI  NULL     auto_increment
-enrollment_date  date         NO         NULL
-grade            varchar(10)  YES        NULL
-course_id        bigint       NO    MUL  NULL
-student_id       bigint       NO    MUL  NULL
+**`toDTO()` mapping method code:**
+```java
+public PetDTO toDTO(Pet pet) {
+    Long ownerId = pet.getOwner() != null ? pet.getOwner().getId() : null;
+    return new PetDTO(
+            pet.getId(),
+            pet.getMicrochipNumber(),
+            pet.getName(),
+            pet.getSpecies(),
+            pet.getBreed(),
+            pet.getAge(),
+            ownerId
+    );
+}
+```
 
-Hibernate: insert into enrollment (course_id,enrollment_date,grade,student_id) values (?,?,?,?)
-Hibernate: insert into enrollment (course_id,enrollment_date,grade,student_id) values (?,?,?,?)
-WARN ... org.hibernate.orm.jdbc.error : HHH000247: ErrorCode: 1062, SQLState: 23000
-WARN ... org.hibernate.orm.jdbc.error : Duplicate entry '2-3' for key 'enrollment.uk_student_course'
-INFO ... Task2EnrollmentTest : Task 2 duplicate enrollment rejected: could not execute statement [Duplicate entry '3-4' for key 'enrollment.uk_student_course'] ... constraint [enrollment.uk_student_course]
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+**Evidence (screenshot filename or curl/Postman output):**
+Live `curl` responses (plus `PetRestApiMilestone3Test.testGetAllReturnsEmptyArrayWhenNoRecords` verifying `200 []` when empty):
+```text
+=== GET /api/pets (200 [...]) ===
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
+
+[{"id":1,"microchipNumber":"MC-2026-001","name":"Bantay","species":"Dog","breed":"Aspin","age":null,"ownerId":null},{"id":2,"microchipNumber":"MC-2026-002","name":"Luna","species":"Cat","breed":"Siamese","age":null,"ownerId":null},{"id":3,"microchipNumber":"MC-2026-003","name":"Milo","species":"Dog","breed":"Golden Retriever","age":null,"ownerId":null},{"id":4,"microchipNumber":"MC-2026-004","name":"Coco","species":"Parrot","breed":"African Grey","age":null,"ownerId":null},{"id":5,"microchipNumber":"MC-2026-005","name":"Max","species":"Dog","breed":"Beagle","age":null,"ownerId":null},{"id":6,"microchipNumber":"MC-2026-006","name":"Bella","species":"Cat","breed":"Persian","age":null,"ownerId":null}]
+
+=== GET /api/pets/1 (200 with body) ===
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
+
+{"id":1,"microchipNumber":"MC-2026-001","name":"Bantay","species":"Dog","breed":"Aspin","age":null,"ownerId":null}
+
+=== GET /api/pets/999999 (404 Not Found) ===
+HTTP/1.1 404 
+Content-Length: 0
+Date: Sun, 06 Dec 2026 11:00:52 GMT
 ```
 
 **Reflection question:**
-_When must a many-to-many relationship be modeled as an association entity instead of a direct `@ManyToMany`, and what did the unique constraint protect in your test?_
+_What would go wrong if you returned the JPA entity directly from `@GetMapping("/{id}")` instead of a DTO?_
 
 Your answer:
-A many-to-many relationship must be modeled as an association entity whenever the relationship itself carries domain attributes (such as `enrollmentDate` and `grade`), requires its own lifecycle/identity, or needs independent queries or constraints. The `uk_student_course` unique constraint on `(student_id, course_id)` prevented a student from enrolling in the same course more than once at the database level, rejecting the duplicate insert with MySQL error `1062` (`DataIntegrityViolationException`, mapped to `409 Conflict` by `EnrollmentService`).
+Returning a JPA entity directly can trigger **infinite JSON recursion** across bidirectional relationships (`Owner` ↔ `Pet` ↔ `Appointment`), throw **`LazyInitializationException`** when Jackson serializes `FetchType.LAZY` proxies (`owner`, `vaccinationRecords`, `appointments`) outside the transaction/session, leak internal or sensitive database fields, and tightly couple the external API contract to the database schema so any internal column or entity refactor breaks API consumers.
 
 ---
 
-## Task 3 — Fetch Strategies Experiment — LAZY vs EAGER
+## Task 3 — POST Endpoint — Create with 201 + Location
 
 **Approach / explanation:**
-All `@ManyToOne` and `@OneToMany` associations were configured with `FetchType.LAZY`. In `EmployeeFetchService`, I added a non-transactional method (`getDepartmentNameOutsideTransaction`) that triggers `LazyInitializationException`, then compared two fixes: (a) wrapping the service read in `@Transactional(readOnly = true)` (`getDepartmentNameTransactional`), and (b) using a single-query `JOIN FETCH` repository method (`findByIdWithDepartmentFetchJoin`, alongside an `@EntityGraph` variant `findWithDepartmentById`).
+`CreatePetRequest` accepts only client-supplied creation fields (`microchipNumber`, `name`, `species`, `breed`, `age`, `ownerId`) with Jakarta Bean Validation (`@NotBlank`, `@Min(0)`) and excludes `id`. In `PetService.create()`, the request DTO is validated, checked for duplicate `microchipNumber`, mapped into a new `Pet` entity, saved via `petRepository.save(pet)`, and mapped back to `PetDTO` with `toDTO()`. In `PetController.createPet()`, the newly assigned `id` is appended to the current request URI using `ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(created.getId()).toUri()` and returned via `ResponseEntity.created(location).body(created)` (`201 Created`).
 
-**Code / endpoint(s) used (if applicable):**
+**`CreatePetRequest` class code:**
 ```java
-// EmployeeRepository.java
-@Query("SELECT e FROM Employee e JOIN FETCH e.department WHERE e.id = :id")
-Optional<Employee> findByIdWithDepartmentFetchJoin(@Param("id") Long id);
+package com.example.webdev2.dto;
 
-@EntityGraph(attributePaths = "department")
-Optional<Employee> findWithDepartmentById(Long id);
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
-// EmployeeFetchService.java
-public String getDepartmentNameOutsideTransaction(Long employeeId) {
-    Employee employee = employeeRepository.findById(employeeId)
-            .orElseThrow(() -> new IllegalArgumentException("Employee not found: " + employeeId));
-    return employee.getDepartment().getName(); // detached proxy -> LazyInitializationException
-}
+public class CreatePetRequest {
 
-@Transactional(readOnly = true)
-public String getDepartmentNameTransactional(Long employeeId) {
-    Employee employee = employeeRepository.findById(employeeId)
-            .orElseThrow(() -> new IllegalArgumentException("Employee not found: " + employeeId));
-    return employee.getDepartment().getName();
-}
+    @NotBlank(message = "microchipNumber is required")
+    private String microchipNumber;
 
-public String getDepartmentNameWithFetchJoin(Long employeeId) {
-    Employee employee = employeeRepository.findByIdWithDepartmentFetchJoin(employeeId)
-            .orElseThrow(() -> new IllegalArgumentException("Employee not found: " + employeeId));
-    return employee.getDepartment().getName();
+    @NotBlank(message = "name is required")
+    private String name;
+
+    @NotBlank(message = "species is required")
+    private String species;
+
+    private String breed;
+
+    @Min(value = 0, message = "age must be zero or positive")
+    private Integer age;
+
+    private Long ownerId;
+
+    public CreatePetRequest() {
+    }
+
+    public CreatePetRequest(String microchipNumber, String name, String species, String breed, Integer age, Long ownerId) {
+        this.microchipNumber = microchipNumber;
+        this.name = name;
+        this.species = species;
+        this.breed = breed;
+        this.age = age;
+        this.ownerId = ownerId;
+    }
+
+    public String getMicrochipNumber() { return microchipNumber; }
+    public void setMicrochipNumber(String microchipNumber) { this.microchipNumber = microchipNumber; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getSpecies() { return species; }
+    public void setSpecies(String species) { this.species = species; }
+
+    public String getBreed() { return breed; }
+    public void setBreed(String breed) { this.breed = breed; }
+
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
+
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
 }
 ```
 
-**Evidence (screenshot filename, request/response sample, or file reference in this folder):**
-Stack trace and SQL log comparison from `Task3FetchStrategyTest` (with Hibernate `Statistics` enabled):
+**Controller `createPet()` method code:**
+```java
+@PostMapping
+public ResponseEntity<PetDTO> createPet(@Valid @RequestBody CreatePetRequest request) {
+    PetDTO created = petService.create(request);
+    URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+            .path("/{id}")
+            .buildAndExpand(created.getId())
+            .toUri();
+    return ResponseEntity.created(location).body(created);
+}
+```
+
+**Evidence (screenshot filename or curl/Postman output):**
 ```text
-=== VARIANT 1: Non-transactional LAZY read ===
-Hibernate: select e1_0.id,e1_0.department_id,e1_0.email,e1_0.name,e1_0.role from employees e1_0 where e1_0.id=?
-INFO ... Task3FetchStrategyTest : VARIANT 1 SQL count = 1, exception stack trace:
-org.hibernate.LazyInitializationException: Could not initialize proxy [com.example.webdev2.model.Department#2] - no session
-	at org.hibernate.proxy.AbstractLazyInitializer.initialize(AbstractLazyInitializer.java:178)
-	at org.hibernate.proxy.AbstractLazyInitializer.getImplementation(AbstractLazyInitializer.java:348)
-	...
-	at com.example.webdev2.model.Department$HibernateProxy.getName(Unknown Source)
-	at com.example.webdev2.service.EmployeeFetchService.getDepartmentNameOutsideTransaction(EmployeeFetchService.java:27)
+$ curl.exe -i -X POST http://localhost:8080/api/pets -H "Content-Type: application/json" -d '{"microchipNumber":"MC-CURL-2026","name":"Yuki","species":"Cat","breed":"Siamese","age":2}'
+HTTP/1.1 201 
+Location: http://localhost:8080/api/pets/25
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
 
-=== VARIANT 2: @Transactional(readOnly = true) ===
-Hibernate: select e1_0.id,e1_0.department_id,e1_0.email,e1_0.name,e1_0.role from employees e1_0 where e1_0.id=?
-Hibernate: select d1_0.id,d1_0.location,d1_0.name from departments d1_0 where d1_0.id=?
-INFO ... Task3FetchStrategyTest : VARIANT 2 result='Surgery Unit', SQL count = 2
-
-=== VARIANT 3: JOIN FETCH query ===
-Hibernate: select e1_0.id,e1_0.department_id,d1_0.id,d1_0.location,d1_0.name,e1_0.email,e1_0.name,e1_0.role from employees e1_0 join departments d1_0 on d1_0.id=e1_0.department_id where e1_0.id=?
-INFO ... Task3FetchStrategyTest : VARIANT 3 result='Surgery Unit', SQL count = 1
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki","species":"Cat","breed":"Siamese","age":2,"ownerId":null}
 ```
-**SQL comparison observation:** Variant 1 issued 1 `SELECT` for `employees` and failed because the repository transaction had already closed before `getDepartment().getName()` ran. `@Transactional(readOnly = true)` resolved the exception by keeping the Hibernate session open, issuing 2 separate `SELECT` statements (one for `employees`, one lazy-load for `departments`). `JOIN FETCH` loaded both entities in 1 SQL `JOIN` query even without a surrounding service transaction; blanket `EAGER` on collections is avoided because it forces extra joins/queries on every read—even when child data is unneeded—and causes N+1 queries or `MultipleBagFetchException` on list fetches.
 
 **Reflection question:**
-_What causes `LazyInitializationException`, and why is prefer-LAZY plus explicit fetch join/`@EntityGraph` preferable to marking everything EAGER?_
+_Why does the REST contract specify `201 Created` for a successful POST rather than `200 OK`, and why is the `Location` header useful to include?_
 
 Your answer:
-`LazyInitializationException` occurs when code accesses an uninitialized Hibernate proxy or lazy collection after the `EntityManager` / Hibernate `Session` that loaded the parent entity has closed (detached state). Defaulting associations to `FetchType.LAZY` and selectively using `JOIN FETCH` or `@EntityGraph` on the queries that actually need the related entities keeps routine queries lightweight, prevents accidental N+1 query storms, and fetches the required graph in a single predictable SQL join.
+`201 Created` explicitly communicates that the request resulted in the creation of a new server-side resource (unlike `200 OK`, which only indicates a generic successful request). Including the `Location` header gives the client the canonical URL of the newly created resource (e.g., `http://localhost:8080/api/pets/25`) so the client can immediately fetch, update, or reference it without hardcoding or guessing URL path conventions.
 
 ---
 
-## Task 4 — Cascade + orphanRemoval — Safe vs. Dangerous
+## Task 4 — PUT, PATCH & DELETE
 
 **Approach / explanation:**
-For the `Department`–`Employee` composition relationship, I configured `Department.employees` with `cascade = {CascadeType.PERSIST, CascadeType.MERGE}` and `orphanRemoval = true` so saving a department persists new employees and removing an employee from `department.getEmployees()` via `removeEmployee()` deletes the orphaned row. For the shared `Student`–`Enrollment`–`Course` relationship, I avoided `CascadeType.REMOVE` / `CascadeType.ALL` toward `Course` (`PERSIST`/`MERGE` only on `Course.enrollments` and no cascade on `Enrollment.course`), ensuring that deleting a `Student` (and that student's `Enrollment` rows) leaves the shared `Course` intact for other enrolled students.
+In `PetService.update()` (for `PUT /api/pets/{id}`), the full `UpdatePetRequest` is validated for required fields and overwrites **every** updatable field on the loaded `Pet` entity (`microchipNumber`, `name`, `species`, `breed`, `age`, `owner`), returning `Optional.empty()` (`404`) if the ID does not exist. In `PetService.patch()` (for `PATCH /api/pets/{id}`), each field on `UpdatePetRequest` is checked for `!= null` and only non-null fields are applied, leaving omitted fields untouched. For `DELETE /api/pets/{id}`, `petService.deleteById(id)` returns `true` (`204 No Content`) when the record existed and was deleted, and `false` (`404 Not Found`) on subsequent calls without throwing an unhandled exception.
 
-**Code / endpoint(s) used (if applicable):**
+**`UpdatePetRequest` class code:**
 ```java
-// Safe composition case (Department.java)
-@OneToMany(
-        mappedBy = "department",
-        fetch = FetchType.LAZY,
-        cascade = {CascadeType.PERSIST, CascadeType.MERGE},
-        orphanRemoval = true
-)
-private List<Employee> employees = new ArrayList<>();
+package com.example.webdev2.dto;
 
-// Shared-reference case (Student.java, Course.java, Enrollment.java)
-// Student.java: cascade = {PERSIST, MERGE}, orphanRemoval = true (only removes Student's own Enrollment rows)
-@OneToMany(mappedBy = "student", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
-private List<Enrollment> enrollments = new ArrayList<>();
+import jakarta.validation.constraints.Min;
 
-// Course.java: NO REMOVE / NO orphanRemoval
-@OneToMany(mappedBy = "course", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-private List<Enrollment> enrollments = new ArrayList<>();
+public class UpdatePetRequest {
 
-// Enrollment.java: NO CascadeType.REMOVE toward shared Course
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "course_id", nullable = false)
-private Course course;
+    private String microchipNumber;
+    private String name;
+    private String species;
+    private String breed;
+
+    @Min(value = 0, message = "age must be zero or positive")
+    private Integer age;
+
+    private Long ownerId;
+
+    public UpdatePetRequest() {
+    }
+
+    public UpdatePetRequest(String microchipNumber, String name, String species, String breed, Integer age, Long ownerId) {
+        this.microchipNumber = microchipNumber;
+        this.name = name;
+        this.species = species;
+        this.breed = breed;
+        this.age = age;
+        this.ownerId = ownerId;
+    }
+
+    public String getMicrochipNumber() { return microchipNumber; }
+    public void setMicrochipNumber(String microchipNumber) { this.microchipNumber = microchipNumber; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getSpecies() { return species; }
+    public void setSpecies(String species) { this.species = species; }
+
+    public String getBreed() { return breed; }
+    public void setBreed(String breed) { this.breed = breed; }
+
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
+
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
+}
 ```
 
-**Evidence (screenshot filename, request/response sample, or file reference in this folder):**
-Before/after database state and SQL output from `Task4CascadeOrphanTest`:
-```text
-Task 4(a) BEFORE removeEmployee — departments=1, employees=[Employee{id=4, name='Elena Cruz', role='Radiologist', email='elena.t4@vetclinic.local'}, Employee{id=5, name='Ben Lopez', role='Technician', email='ben.t4@vetclinic.local'}]
-Hibernate: delete from employees where id=?
-Task 4(a) AFTER removeEmployee — departments=1, employees=[Employee{id=4, name='Elena Cruz', role='Radiologist', email='elena.t4@vetclinic.local'}]
+**Controller code for PUT, PATCH, DELETE:**
+```java
+@PutMapping("/{id}")
+public ResponseEntity<PetDTO> updatePet(@PathVariable Long id,
+                                        @Valid @RequestBody UpdatePetRequest request) {
+    return petService.update(id, request)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+}
 
-Task 4(b) BEFORE Student delete — courses=[Course{id=5, code='WEBDEV2-T4', title='JPA Relationships'}], students=[Student{id=4, studentNumber='2511028-S1', fullName='Geoff Student1'}, Student{id=5, studentNumber='2511028-S2', fullName='Maria Student2'}], enrollments=[Enrollment{id=5, enrollmentDate=2026-12-06, grade='1.25'}, Enrollment{id=6, enrollmentDate=2026-12-06, grade='1.50'}]
-Hibernate: delete from enrollment where id=?
-Hibernate: delete from students where id=?
-Task 4(b) AFTER Student delete — courses=[Course{id=5, code='WEBDEV2-T4', title='JPA Relationships'}], students=[Student{id=5, studentNumber='2511028-S2', fullName='Maria Student2'}], enrollments=[Enrollment{id=6, enrollmentDate=2026-12-06, grade='1.50'}]
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+@PatchMapping("/{id}")
+public ResponseEntity<PetDTO> patchPet(@PathVariable Long id,
+                                       @Valid @RequestBody UpdatePetRequest request) {
+    return petService.patch(id, request)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+}
+
+@DeleteMapping("/{id}")
+public ResponseEntity<Void> deletePet(@PathVariable Long id) {
+    return petService.deleteById(id)
+            ? ResponseEntity.noContent().build()
+            : ResponseEntity.notFound().build();
+}
+```
+
+**Evidence (screenshot filename or curl/Postman output):**
+```text
+=== PUT /api/pets/25 (200 full replacement) ===
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
+
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki Updated","species":"Cat","breed":"Ragdoll","age":3,"ownerId":null}
+
+=== PATCH /api/pets/25 (200 partial update — only age changed from 3 to 4) ===
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
+
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki Updated","species":"Cat","breed":"Ragdoll","age":4,"ownerId":null}
+
+=== DELETE /api/pets/25 (204 No Content) ===
+HTTP/1.1 204 
+Date: Sun, 06 Dec 2026 11:00:52 GMT
+
+=== Second DELETE /api/pets/25 (404 Not Found — idempotency verified) ===
+HTTP/1.1 404 
+Content-Length: 0
+Date: Sun, 06 Dec 2026 11:00:52 GMT
 ```
 
 **Reflection question:**
-_What is the difference between `CascadeType.REMOVE` and `orphanRemoval = true`, and in which situation is each appropriate or dangerous?_
+_What is the difference between `PUT` and `PATCH` in terms of what the client sends, and what must the service-layer `patch()` method do differently from `update()`?_
 
 Your answer:
-`CascadeType.REMOVE` propagates `EntityManager.remove(parent)` so deleting the parent entity also deletes its child entities, whereas `orphanRemoval = true` additionally deletes a child entity whenever it is detached or removed from the parent's collection (`parent.removeChild(child)` or `clear()`) even while the parent itself remains saved. `orphanRemoval = true` is appropriate for strict composition / weak entities that cannot exist independently (like `Department` -> `Employee` or `Pet` -> `VaccinationRecord`), while `CascadeType.REMOVE` (or `CascadeType.ALL`) is dangerous on shared references like `Student`–`Course` or `Enrollment` -> `Course` because deleting one student or enrollment would wipe out a shared course still referenced by other students.
+With `PUT`, the client sends a **complete representation** of the resource so every updatable field is replaced (and omitted optional fields become `null`). With `PATCH`, the client sends **only the fields to change**. Consequently, the service-layer `patch()` method must inspect each field in the request DTO for `!= null` and update only those non-null properties on the existing entity, whereas `update()` unconditionally overwrites all updatable fields.
 
 ---
 
-## Task 5 — Capstone Milestone 2 — ERD to JPA Entity Model
+## Task 5 — Full DTO Layer Audit + Capstone Milestone 3
 
-**Approach / explanation:**
-I translated the Veterinary Clinic ERD (`infoman1_vetclinic`, saved at [screenshot/task5_erd.png](screenshot/task5_erd.png)) into five JPA entities: `Owner`, `Pet`, `Veterinarian`, `Appointment`, and `VaccinationRecord`. `Owner` 1:N `Pet` places the `owner_id` FK on `Pet`; `Pet` 1:N `VaccinationRecord` models the identifying weak entity with `orphanRemoval = true`; and `Pet` M:N `Veterinarian` is resolved by the `Appointment` association entity holding `pet_id`, `veterinarian_id`, `appointment_date`, `reason_for_visit`, and `status`. All `@ManyToOne` and `@OneToMany` links use `FetchType.LAZY`, with `PERSIST`/`MERGE` cascades (and `orphanRemoval = true` only on `Pet.vaccinationRecords`) backed by `JpaRepository` interfaces and verified via `Task5CapstoneModelTest`.
+**DTO class list (names only — confirm no entity class names appear):**
+- `CreatePetRequest`
+- `UpdatePetRequest`
+- `PetDTO`
+- `EnrollmentRequest`
+- `EnrollmentResponse`
 
-### ERD Diagram & ERD-to-JPA Mapping Table
+_(Verified both manually and programmatically via `PetRestApiMilestone3Test.testDtoLayerAuditNoEntitiesInRestControllers`: zero `@Entity` classes appear in any `@RestController` return type or `@RequestBody` parameter.)_
 
-Diagram saved in repo: `screenshot/task5_erd.png`
+**409 Conflict scenario:**
+`Pet.microchipNumber` has a business uniqueness rule (no two registered pets may share the same microchip number). `PetService.create()`, `update()`, and `patch()` check `petRepository.existsByMicrochipNumberIgnoreCase(...)` / `existsByMicrochipNumberIgnoreCaseAndIdNot(...)` and throw `DuplicateMicrochipException`, which `RestExceptionHandler` maps to `409 Conflict` with `{ "message": "..." }`.
 
-```mermaid
-erDiagram
-    OWNER ||--o{ PET : "owns (1:N)"
-    PET ||--o{ VACCINATION_RECORD : "has (1:N weak)"
-    PET ||--o{ APPOINTMENT : "is seen in (1:N)"
-    VETERINARIAN ||--o{ APPOINTMENT : "conducts (1:N)"
+Request:
+```http
+POST /api/pets
+Content-Type: application/json
+
+{"microchipNumber":"MC-CURL-2026","name":"Yuki Copy","species":"Cat","breed":"Siamese","age":1}
 ```
 
-| ERD Table | JPA Entity | `@Id` Field | Relationship & Cardinality | Owning Side | FK / Join Table | Fetch & Cascade Justification |
-|---|---|---|---|---|---|---|
-| `owner` | `Owner` | `id` (`IDENTITY`) | `Owner` 1:N `Pet` | `Pet` | `pet.owner_id` | `LAZY` avoids loading all pets per owner; `PERSIST, MERGE` only matches `ON DELETE RESTRICT` so owner removal cannot silently delete clinic pet records |
-| `pet` | `Pet` | `id` (`IDENTITY`) | `Pet` N:1 `Owner`; `Pet` 1:N `VaccinationRecord`; `Pet` 1:N `Appointment` | `Pet` (toward `Owner`) | `pet.owner_id` | `LAZY` prevents loading owner/history on catalog reads; `orphanRemoval = true` on `vaccinationRecords` enforces weak-entity `ON DELETE CASCADE` composition |
-| `vaccination_record` | `VaccinationRecord` | `id` (`IDENTITY`) | `VaccinationRecord` N:1 `Pet` | `VaccinationRecord` | `vaccination_record.pet_id` + `uk_pet_vaccine_date` | `LAZY` avoids fetching `Pet` when listing vaccine rows; no `REMOVE` cascade to `Pet` because deleting one shot must not delete the pet |
-| `veterinarian` | `Veterinarian` | `id` (`IDENTITY`) | `Veterinarian` 1:N `Appointment` | `Appointment` | `appointment.veterinarian_id` | `LAZY` avoids loading a vet's full calendar; `PERSIST, MERGE` only matches `ON DELETE RESTRICT` to preserve historical visits |
-| `appointment` | `Appointment` | `id` (`IDENTITY`) | Resolves `Pet` M:N `Veterinarian` | `Appointment` | `appointment.pet_id`, `appointment.veterinarian_id` + `uk_pet_vet_datetime` | `LAZY` on both `@ManyToOne` sides (overriding JPA's `EAGER` default); no `REMOVE` cascade so canceling an appointment never deletes the `Pet` or `Veterinarian` |
+Response:
+```http
+HTTP/1.1 409 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sun, 06 Dec 2026 11:00:52 GMT
 
-**Code / endpoint(s) used (if applicable):**
-```java
-// Owner.java
-@OneToMany(mappedBy = "owner", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-private List<Pet> pets = new ArrayList<>();
-
-// Pet.java
-@JsonIgnore
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "owner_id")
-private Owner owner;
-
-@JsonIgnore
-@OneToMany(mappedBy = "pet", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
-private List<VaccinationRecord> vaccinationRecords = new ArrayList<>();
-
-// Appointment.java (Association entity resolving Pet M:N Veterinarian)
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "pet_id", nullable = false)
-private Pet pet;
-
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "veterinarian_id", nullable = false)
-private Veterinarian veterinarian;
-
-// AppointmentRepository.java
-@Query("SELECT a FROM Appointment a JOIN FETCH a.pet p JOIN FETCH p.owner JOIN FETCH a.veterinarian")
-List<Appointment> findAllWithDetails();
+{"message":"A pet with microchipNumber 'MC-CURL-2026' already exists."}
 ```
 
-**Evidence (screenshot filename, request/response sample, or file reference in this folder):**
-Smoke test SQL log & output (`Task5CapstoneModelTest`) + full test suite (`./mvnw.cmd test`):
+**Capstone Milestone 3 smoke-check evidence:**
+Verified both via live `curl` against `http://localhost:8080/api/pets` and via `./mvnw.cmd test` (`PetRestApiMilestone3Test` + `PetCrudIntegrationTest` — `Tests run: 40, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`):
+
 ```text
-Hibernate: insert into owner (first_name,last_name,phone_number) values (?,?,?)
-Hibernate: insert into pet (age,breed,microchip_number,name,owner_id,species) values (?,?,?,?,?,?)
-Hibernate: insert into vaccination_record (pet_id,vaccination_date,vaccine_name) values (?,?,?)
-Hibernate: insert into vaccination_record (pet_id,vaccination_date,vaccine_name) values (?,?,?)
-Hibernate: insert into veterinarian (first_name,last_name,license_number,specialization) values (?,?,?,?)
-Hibernate: insert into appointment (appointment_date,pet_id,reason_for_visit,status,veterinarian_id) values (?,?,?,?,?)
-Hibernate: select o1_0.id,o1_0.first_name,o1_0.last_name,p1_0.owner_id,p1_0.id,p1_0.age,p1_0.breed,p1_0.microchip_number,p1_0.name,p1_0.species,o1_0.phone_number from owner o1_0 left join pet p1_0 on o1_0.id=p1_0.owner_id where o1_0.id=?
-Hibernate: select vr1_0.id,vr1_0.pet_id,vr1_0.vaccination_date,vr1_0.vaccine_name from vaccination_record vr1_0 where vr1_0.pet_id=?
-Hibernate: select a1_0.id,a1_0.appointment_date,a1_0.pet_id,p1_0.id,p1_0.age,p1_0.breed,p1_0.microchip_number,p1_0.name,o1_0.id,o1_0.first_name,o1_0.last_name,o1_0.phone_number,p1_0.species,a1_0.reason_for_visit,a1_0.status,a1_0.veterinarian_id,v1_0.id,v1_0.first_name,v1_0.last_name,v1_0.license_number,v1_0.specialization from appointment a1_0 join pet p1_0 on p1_0.id=a1_0.pet_id join owner o1_0 on o1_0.id=p1_0.owner_id join veterinarian v1_0 on v1_0.id=a1_0.veterinarian_id
-INFO ... Task5CapstoneModelTest : Task 5 Smoke Test — Owner=Owner{id=1, firstName='Geoff', lastName='Cariño', phoneNumber='09171234567'}, Pets=[Pet{id=11, microchipNumber='MC-CAP-2026-01', name='Kobe', species='Dog', breed='Shiba Inu'}], Vaccinations=[VaccinationRecord{id=2, vaccineName='5-in-1 DHPP', vaccinationDate=2026-10-01}, VaccinationRecord{id=1, vaccineName='Anti-Rabies', vaccinationDate=2026-09-15}], Appointments=[Appointment{id=1, appointmentDate=2026-12-10T10:30, reasonForVisit='Annual wellness check and booster', status='SCHEDULED'}]
+=== 1. POST /api/pets -> 201 + Location ===
+HTTP/1.1 201 
+Location: http://localhost:8080/api/pets/25
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki","species":"Cat","breed":"Siamese","age":2,"ownerId":null}
 
-Full suite (`./mvnw.cmd test`): Tests run: 33, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+=== 2. GET /api/pets/25 -> 200 ===
+HTTP/1.1 200 
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki","species":"Cat","breed":"Siamese","age":2,"ownerId":null}
+
+=== 3. PUT /api/pets/25 -> 200 ===
+HTTP/1.1 200 
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki Updated","species":"Cat","breed":"Ragdoll","age":3,"ownerId":null}
+
+=== 4. PATCH /api/pets/25 -> 200 (only age changed; other fields unchanged) ===
+HTTP/1.1 200 
+{"id":25,"microchipNumber":"MC-CURL-2026","name":"Yuki Updated","species":"Cat","breed":"Ragdoll","age":4,"ownerId":null}
+
+=== 5. DELETE /api/pets/25 -> 204 ===
+HTTP/1.1 204 
+
+=== 6. GET /api/pets/25 -> 404 ===
+HTTP/1.1 404 
+Content-Length: 0
 ```
+
+- [x] `POST` → `201`
+- [x] `GET /{new-id}` → `200`
+- [x] `PUT /{id}` → `200`
+- [x] `PATCH /{id}` → `200` (other fields unchanged)
+- [x] `DELETE /{id}` → `204`
+- [x] `GET /{deleted-id}` → `404`
 
 **Reflection question:**
-_For one relationship in your capstone model, state the cardinality, the owning side, where the FK/join table lives, and why you chose that fetch and cascade setting._
+_For one endpoint in your capstone API, state: the method, the URL, what status code it returns on success, what status code it returns when the resource is not found, and why there is no JPA entity in the controller method signature._
 
 Your answer:
-For the `Pet`–`Veterinarian` relationship (cardinality **M:N**, decomposed into two **1:N** links via the `Appointment` association entity), `Appointment` is the owning side of both relationships because the `appointment` table holds both foreign key columns (`pet_id` and `veterinarian_id`). Both `@ManyToOne` associations on `Appointment` explicitly use `FetchType.LAZY` (instead of JPA's `EAGER` default) so querying appointments does not eagerly join `Pet` and `Veterinarian` unless requested via `AppointmentRepository.findAllWithDetails()` (`JOIN FETCH`), and no `CascadeType.REMOVE` is configured on `Appointment` (while `Pet.appointments` and `Veterinarian.appointments` allow only `PERSIST` and `MERGE`) so canceling or deleting an appointment never deletes the shared `Pet` or `Veterinarian`.
+For `PetController.patchPet()`, the HTTP method is `PATCH` and the URL is `/api/pets/{id}` (`@PatchMapping("/{id}")`). It returns `200 OK` with the updated `PetDTO` JSON body when the pet is found and updated, and `404 Not Found` (empty body via `ResponseEntity.notFound().build()`) when no pet exists for `{id}`. There is no `Pet` JPA entity in either the `@RequestBody UpdatePetRequest` parameter or the `ResponseEntity<PetDTO>` return type because decoupling the API contract from persistence entities prevents clients from injecting unauthorized internal fields (like `id` or relationships), avoids lazy-loading/serialization failures, and lets the database schema evolve independently of the REST API.
 
 ---
 
 ## Self-Check
 
-- [x] All Week 9 work on the `week9` branch (project at branch root, no `week9/` folder)
+- [x] All Week 10 work on the `week10` branch (project at branch root, no `week10/` folder)
 - [x] This file completed and renamed `answers.md`
+- [x] No JPA entity class appears in any controller method signature
 - [ ] Repository link pasted into Moodle (no files uploaded)

@@ -11,6 +11,10 @@ import java.util.List;
  */
 public interface PetRepository extends JpaRepository<Pet, Long> {
 
+    boolean existsByMicrochipNumberIgnoreCase(String microchipNumber);
+
+    boolean existsByMicrochipNumberIgnoreCaseAndIdNot(String microchipNumber, Long id);
+
     List<Pet> findBySpeciesIgnoreCase(String species);
 
     List<Pet> findByNameContainingIgnoreCase(String keyword);
