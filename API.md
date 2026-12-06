@@ -2,7 +2,7 @@
 
 **Base URL:** `http://localhost:8080`  
 **Content-Type:** `application/json`  
-**CORS Policy:** `/api/**` allows `http://localhost:3000` with methods `GET, POST, PUT, PATCH, DELETE, OPTIONS`, all headers, and credentials.
+**CORS Policy:** `/api/**` allows configured development origins (`http://localhost:3000`, `http://localhost:5500` via `app.cors.allowed-origins`) with methods `GET, POST, PUT, PATCH, DELETE, OPTIONS`, all headers, and credentials.
 
 ---
 
@@ -521,4 +521,41 @@ Creates a student-course enrollment record with an optional grade.
   "enrollmentDate": "2026-12-06",
   "grade": "1.25"
 }
+```
+
+---
+
+## Week 13 Related Resource Endpoints (F1 Read Portal)
+
+### 12. Get Pet Vaccination Records
+
+`GET /api/pets/{id}/vaccinations`
+
+Returns all `VaccinationRecordDTO` entries for the specified pet, or `404 Not Found` (`ErrorResponse`) if the pet does not exist.
+
+```json
+[
+  {
+    "id": 2,
+    "vaccineName": "5-in-1 DHPP",
+    "vaccinationDate": "2026-06-15",
+    "petId": 1
+  }
+]
+```
+
+### 13. List Owners & Owner Detail
+
+- `GET /api/owners` → `200 OK` returning `List<OwnerDTO>` (`id`, `firstName`, `lastName`, `phoneNumber`, `petCount`)
+- `GET /api/owners/{id}` → `200 OK` returning `OwnerDetailDTO` (`id`, `firstName`, `lastName`, `phoneNumber`, `pets: PetDTO[]`), or `404 Not Found` (`ErrorResponse`)
+
+### 14. List Clinic Veterinarians
+
+- `GET /api/veterinarians` → `200 OK` returning `List<VeterinarianDTO>` (`id`, `firstName`, `lastName`, `specialization`, `licenseNumber`)
+
+### 15. List Appointments & Lookup by ID or Pet
+
+- `GET /api/appointments` → `200 OK` returning `List<AppointmentDTO>`
+- `GET /api/appointments/{id}` → `200 OK` returning `AppointmentDTO`, or `404 Not Found` (`ErrorResponse`)
+- `GET /api/appointments/pet/{petId}` → `200 OK` returning `List<AppointmentDTO>` for the specified pet, or `404 Not Found` if `petId` does not exist
 ```
