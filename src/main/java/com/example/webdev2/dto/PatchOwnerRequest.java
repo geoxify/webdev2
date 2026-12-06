@@ -17,7 +17,7 @@ public class PatchOwnerRequest {
     @Size(max = 50, message = "lastName must not exceed 50 characters")
     private String lastName;
 
-    @Pattern(regexp = "^[0-9+\\-()\\s]{7,20}$", message = "phoneNumber must be 7-20 valid phone characters")
+    @Pattern(regexp = "^\\s*[0-9+\\-()][0-9+\\-()\\s]{5,18}[0-9+\\-()]\\s*$", message = "phoneNumber must contain 7 to 20 valid phone characters")
     @Size(min = 7, max = 20, message = "phoneNumber must be between 7 and 20 characters")
     private String phoneNumber;
 

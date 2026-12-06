@@ -2,6 +2,7 @@ package com.example.webdev2.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
@@ -12,6 +13,7 @@ public class CreatePetRequest {
 
     @NotBlank(message = "microchipNumber is required")
     @Size(min = 3, max = 50, message = "microchipNumber must be between 3 and 50 characters")
+    @Pattern(regexp = "^\\s*\\S.{1,48}\\S\\s*$", message = "microchipNumber must contain at least 3 non-whitespace characters")
     private String microchipNumber;
 
     @NotBlank(message = "name is required")

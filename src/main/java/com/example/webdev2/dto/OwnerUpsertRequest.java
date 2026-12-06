@@ -20,7 +20,7 @@ public class OwnerUpsertRequest {
 
     @NotBlank(message = "phoneNumber is required")
     @Size(min = 7, max = 20, message = "phoneNumber must be between 7 and 20 characters")
-    @Pattern(regexp = "^[0-9+\\-()\\s]{7,20}$", message = "phoneNumber may contain only digits, spaces, +, -, and parentheses")
+    @Pattern(regexp = "^\\s*[0-9+\\-()][0-9+\\-()\\s]{5,18}[0-9+\\-()]\\s*$", message = "phoneNumber must contain 7 to 20 valid phone characters")
     private String phoneNumber;
 
     public OwnerUpsertRequest() {

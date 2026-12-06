@@ -540,3 +540,31 @@ select.input-invalid {
   font-size: 0.88rem;
   margin-bottom: 1rem;
 }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .panel-header,
+  .pagination-bar {
+    flex-wrap: wrap;
+  }
+
+  .lookup-row input,
+  .inline-patch-row input {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}

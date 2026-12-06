@@ -97,6 +97,12 @@ public class GlobalExceptionHandler {
             message = "An appointment already exists for this pet, veterinarian, and date/time.";
         } else if (lower.contains("uk_pet_microchip")) {
             message = "A pet with that microchipNumber already exists.";
+        } else if (lower.contains("uk_veterinarian_license")) {
+            message = "A veterinarian with that license number already exists.";
+        } else if (lower.contains("uk_clinic_user_username")) {
+            message = "That username is already registered.";
+        } else if (lower.contains("chk_") || lower.contains("check constraint")) {
+            message = "A database CHECK constraint rejected an out-of-range or invalid field value.";
         } else if (lower.contains("foreign key") || lower.contains("fk_")) {
             message = "This record is referenced by existing clinic history and cannot be removed.";
         } else {

@@ -2,6 +2,7 @@ package com.example.webdev2.service;
 
 import com.example.webdev2.dto.CreatePetRequest;
 import com.example.webdev2.dto.PetDTO;
+import com.example.webdev2.dto.PutPetRequest;
 import com.example.webdev2.dto.UpdatePetRequest;
 import com.example.webdev2.dto.VaccinationRecordDTO;
 import com.example.webdev2.exception.DuplicateMicrochipException;
@@ -130,7 +131,7 @@ public class PetService {
         if (request == null) {
             throw new IllegalArgumentException("Request body is required.");
         }
-        String microchip = requireNonBlank(request.getMicrochipNumber(), "microchipNumber");
+        String microchip = requireMinTrimmedLength(request.getMicrochipNumber(), "microchipNumber", 3);
         if (petRepository.existsByMicrochipNumberIgnoreCase(microchip)) {
             throw new DuplicateMicrochipException(microchip);
         }
@@ -148,24 +149,58 @@ public class PetService {
     }
 
     @Transactional
-    public PetDTO update(Long id, UpdatePetRequest request) {
-        Pet current = petRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
+    public PetDTO update(Long id, PutPetRequest request) {
         if (request == null) {
             throw new IllegalArgumentException("Request body is required.");
         }
+        return applyFullUpdate(
+                id,
+                request.getMicrochipNumber(),
+                request.getName(),
+                request.getSpecies(),
+                request.getBreed(),
+                request.getAge(),
+                request.getOwnerId()
+        );
+    }
 
-        String microchip = requireNonBlank(request.getMicrochipNumber(), "microchipNumber");
+    @Transactional
+    public PetDTO update(Long id, UpdatePetRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Request body is required.");
+        }
+        return applyFullUpdate(
+                id,
+                request.getMicrochipNumber(),
+                request.getName(),
+                request.getSpecies(),
+                request.getBreed(),
+                request.getAge(),
+                request.getOwnerId()
+        );
+    }
+
+    private PetDTO applyFullUpdate(Long id,
+                                   String rawMicrochip,
+                                   String rawName,
+                                   String rawSpecies,
+                                   String rawBreed,
+                                   Integer rawAge,
+                                   Long ownerId) {
+        Pet current = petRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pet", id));
+
+        String microchip = requireMinTrimmedLength(rawMicrochip, "microchipNumber", 3);
         if (petRepository.existsByMicrochipNumberIgnoreCaseAndIdNot(microchip, id)) {
             throw new DuplicateMicrochipException(microchip);
         }
 
         current.setMicrochipNumber(microchip);
-        current.setName(requireNonBlank(request.getName(), "name"));
-        current.setSpecies(requireNonBlank(request.getSpecies(), "species"));
-        current.setBreed(trimOrNull(request.getBreed()));
-        current.setAge(validateAge(request.getAge()));
-        current.setOwner(resolveOwner(request.getOwnerId()));
+        current.setName(requireNonBlank(rawName, "name"));
+        current.setSpecies(requireNonBlank(rawSpecies, "species"));
+        current.setBreed(trimOrNull(rawBreed));
+        current.setAge(validateAge(rawAge));
+        current.setOwner(resolveOwner(ownerId));
 
         return toDTO(petRepository.save(current));
     }
@@ -194,7 +229,7 @@ public class PetService {
         }
 
         if (request.getMicrochipNumber() != null) {
-            String microchip = requireNonBlank(request.getMicrochipNumber(), "microchipNumber");
+            String microchip = requireMinTrimmedLength(request.getMicrochipNumber(), "microchipNumber", 3);
             if (petRepository.existsByMicrochipNumberIgnoreCaseAndIdNot(microchip, id)) {
                 throw new DuplicateMicrochipException(microchip);
             }
@@ -296,6 +331,14 @@ public class PetService {
             throw new IllegalArgumentException(fieldName + " is required.");
         }
         return value.trim();
+    }
+
+    private static String requireMinTrimmedLength(String value, String fieldName, int minLength) {
+        String trimmed = requireNonBlank(value, fieldName);
+        if (trimmed.length() < minLength) {
+            throw new IllegalArgumentException(fieldName + " must contain at least " + minLength + " non-whitespace characters.");
+        }
+        return trimmed;
     }
 
     private static String trimOrNull(String value) {

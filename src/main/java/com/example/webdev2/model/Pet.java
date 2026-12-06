@@ -49,7 +49,7 @@ public class Pet {
     private Owner owner;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "pet", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    @OneToMany(mappedBy = "pet", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
     private List<VaccinationRecord> vaccinationRecords = new ArrayList<>();
 
     @JsonIgnore

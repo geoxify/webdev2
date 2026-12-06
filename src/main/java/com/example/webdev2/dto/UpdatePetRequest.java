@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
  */
 public class UpdatePetRequest {
 
-    @Pattern(regexp = ".*\\S.*", message = "microchipNumber must not be blank")
+    @Pattern(regexp = "^\\s*\\S.{1,48}\\S\\s*$", message = "microchipNumber must contain at least 3 non-whitespace characters")
     @Size(min = 3, max = 50, message = "microchipNumber must be between 3 and 50 characters")
     private String microchipNumber;
 

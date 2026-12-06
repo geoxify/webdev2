@@ -1,0 +1,13 @@
+# Copy this file to application-local.properties (gitignored) for local development,
+# or supply the equivalent environment variables (DB_URL, DB_USERNAME, DB_PASSWORD, etc.).
+# NEVER commit real passwords or tokens to Git.
+
+spring.datasource.url=jdbc:mysql://localhost:3306/vetclinic_db
+spring.datasource.username=vetclinic_app
+spring.datasource.password=<LOCAL_VETCLINIC_APP_PASSWORD>
+
+# Optional: one-time local demo account provisioning (BCrypt-encoded on startup)
+app.seed.users.enabled=false
+app.seed.users.manager-password=<LOCAL_MANAGER_PASSWORD>
+app.seed.users.reader-password=<LOCAL_READER_PASSWORD>
+app.seed.users.owner-password=<LOCAL_OWNER_PASSWORD>

@@ -426,13 +426,7 @@ async function handlePetFormSubmit(e) {
   } finally {
     state.inFlight.petSubmit = false;
     submitBtn.disabled = false;
-    if (state.editingPetId == null && !isEdit) {
-      submitBtn.textContent = "Register Pet";
-    } else if (state.editingPetId != null) {
-      submitBtn.textContent = "Save Changes (PUT)";
-    } else {
-      submitBtn.textContent = originalLabel;
-    }
+    submitBtn.textContent = state.editingPetId != null ? "Save Changes (PUT)" : "Register Pet";
   }
 }
 
@@ -1124,6 +1118,9 @@ async function handleCancelAppointment(appt) {
       method: "PATCH"
     });
     await loadScheduleData();
+    if (state.selectedPetId === updated.petId) {
+      await loadPetDetail(updated.petId);
+    }
     setBanner(statusEl, `Appointment #${updated.id} marked CANCELLED.`, "success");
   } catch (error) {
     const prefix = error.status ? `Error (${error.status}): ` : "";
@@ -1281,15 +1278,14 @@ async function enterAuthenticatedApp(user) {
 
   applyRoleVisibility();
 
-  // Ensure default active tab is visible for current role
-  const petsTab = document.querySelector("#tab-pets");
-  petsTab.click();
+  // Reset active tab to Patients without triggering duplicate network fetches
+  activateTab("pets-panel", false);
 
-  await Promise.allSettled([
-    loadOwnerSelectorOptions(),
-    loadSpeciesOptions(),
-    loadPets()
-  ]);
+  const initialLoads = [loadSpeciesOptions(), loadPets()];
+  if (isManager()) {
+    initialLoads.push(loadOwnerSelectorOptions());
+  }
+  await Promise.allSettled(initialLoads);
 }
 
 async function loadWorkloadReport() {
@@ -1384,30 +1380,50 @@ async function handleLogout() {
  * Tabs & Event Wiring
  * ========================================================================== */
 
-function initTabs() {
+function activateTab(targetId, triggerLoad = true) {
   const buttons = document.querySelectorAll(".tab-btn");
   const sections = document.querySelectorAll(".tab-section");
 
+  for (const b of buttons) {
+    const isTarget = b.dataset.tab === targetId;
+    b.classList.toggle("active", isTarget);
+    b.setAttribute("aria-selected", isTarget ? "true" : "false");
+  }
+  for (const sec of sections) {
+    sec.classList.toggle("hidden", sec.id !== targetId);
+    sec.classList.toggle("active", sec.id === targetId);
+  }
+  if (!triggerLoad || !state.currentUser) return;
+  if (targetId === "pets-panel") {
+    if (isManager()) {
+      loadOwnerSelectorOptions();
+    }
+  } else if (targetId === "owners-panel") {
+    loadOwners();
+  } else if (targetId === "schedule-panel") {
+    loadScheduleData();
+  } else if (targetId === "reports-panel") {
+    loadWorkloadReport();
+  }
+}
+
+function initTabs() {
+  const buttons = Array.from(document.querySelectorAll(".tab-btn"));
+
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
-      const targetId = btn.dataset.tab;
-      for (const b of buttons) {
-        b.classList.toggle("active", b === btn);
-      }
-      for (const sec of sections) {
-        sec.classList.toggle("hidden", sec.id !== targetId);
-        sec.classList.toggle("active", sec.id === targetId);
-      }
-      if (!state.currentUser) return;
-      if (targetId === "pets-panel") {
-        loadOwnerSelectorOptions();
-      } else if (targetId === "owners-panel") {
-        loadOwners();
-      } else if (targetId === "schedule-panel") {
-        loadScheduleData();
-      } else if (targetId === "reports-panel") {
-        loadWorkloadReport();
-      }
+      activateTab(btn.dataset.tab, true);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const visibleButtons = buttons.filter((b) => !b.classList.contains("hidden"));
+      const idx = visibleButtons.indexOf(btn);
+      if (idx === -1 || visibleButtons.length === 0) return;
+      const offset = e.key === "ArrowRight" ? 1 : -1;
+      const nextBtn = visibleButtons[(idx + offset + visibleButtons.length) % visibleButtons.length];
+      e.preventDefault();
+      nextBtn.focus();
+      activateTab(nextBtn.dataset.tab, true);
     });
   }
 }

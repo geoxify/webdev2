@@ -2,6 +2,7 @@ package com.example.webdev2.controller;
 
 import com.example.webdev2.dto.CreatePetRequest;
 import com.example.webdev2.dto.PetDTO;
+import com.example.webdev2.dto.PutPetRequest;
 import com.example.webdev2.dto.UpdatePetRequest;
 import com.example.webdev2.dto.VaccinationRecordDTO;
 import com.example.webdev2.service.PetService;
@@ -74,7 +75,7 @@ public class PetController {
     @PutMapping("/{id}")
     @PreAuthorize("@clinicAccessGuard.isManager(authentication)")
     public ResponseEntity<PetDTO> updatePet(@PathVariable Long id,
-                                            @Valid @RequestBody UpdatePetRequest request) {
+                                            @Valid @RequestBody PutPetRequest request) {
         return ResponseEntity.ok(petService.update(id, request));
     }
 

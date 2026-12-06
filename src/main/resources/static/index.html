@@ -10,7 +10,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div>
-        <p class="eyebrow">Veterinary Clinic Management System · F3 Authentication, Roles &amp; CSRF Protection</p>
+        <p class="eyebrow">Veterinary Clinic Management System · F4 Tested Feature-Complete System</p>
         <h1>Paws &amp; Care Clinic Directory</h1>
       </div>
       <div class="header-meta">
@@ -54,11 +54,11 @@
     <div id="app-workspace" class="hidden">
       <div id="role-banner" class="role-notice" role="status"></div>
 
-      <nav class="tab-bar" aria-label="Primary sections">
-        <button type="button" class="tab-btn active" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
-        <button type="button" class="tab-btn" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
-        <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Workflows</button>
-        <button type="button" class="tab-btn" data-tab="reports-panel" id="tab-reports">Clinic Reports</button>
+      <nav class="tab-bar" role="tablist" aria-label="Primary sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="pets-panel" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="owners-panel" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="schedule-panel" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Workflows</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="reports-panel" data-tab="reports-panel" id="tab-reports">Clinic Reports</button>
       </nav>
 
     <!-- TAB 1: Pets List, Form & Detail -->
