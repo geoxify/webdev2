@@ -83,6 +83,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET,
                                 "/", "/index.html", "/styles.css", "/app.js", "/config.js", "/favicon.ico", "/error")
                         .permitAll()
+                        // Lightweight liveness + DB probe (returns only status/database UP|DOWN)
+                        .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         // CSRF token bootstrap, login, and logout endpoints (mutations remain CSRF-protected)
                         .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/logout").permitAll()

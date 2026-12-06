@@ -34,3 +34,7 @@ build/
 
 ### Local Secrets ###
 application-local.properties
+config/application-local.properties
+.env
+.env.*
+!.env.example
