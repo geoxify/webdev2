@@ -15,6 +15,16 @@
       "key": "createdPetId",
       "value": "1",
       "type": "string"
+    },
+    {
+      "key": "createdOwnerId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "createdAppointmentId",
+      "value": "5",
+      "type": "string"
     }
   ],
   "item": [
@@ -546,6 +556,157 @@
           "raw": "{{baseUrl}}/api/enrollments",
           "host": ["{{baseUrl}}"],
           "path": ["api", "enrollments"]
+        }
+      }
+    },
+    {
+      "name": "17. Create Owner (F2 - 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('createdOwnerId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Lucia\",\n  \"lastName\": \"Reyes\",\n  \"phoneNumber\": \"09175550199\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/owners",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "owners"]
+        }
+      }
+    },
+    {
+      "name": "18. Update Owner Full Replace PUT (F2 - 200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Lucia Marie\",\n  \"lastName\": \"Reyes-Cruz\",\n  \"phoneNumber\": \"09175550222\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/owners/{{createdOwnerId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "owners", "{{createdOwnerId}}"]
+        }
+      }
+    },
+    {
+      "name": "19. Delete Referenced Owner Conflict (F2 - 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Referenced owner returns 409 Conflict', function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/owners/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "owners", "1"]
+        }
+      }
+    },
+    {
+      "name": "20. Book Clinic Appointment Server-Priced (F2 - 201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Booked appointment returns 201', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('createdAppointmentId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"petId\": 2,\n  \"veterinarianId\": 1,\n  \"appointmentDate\": \"2026-12-28T10:00:00\",\n  \"reasonForVisit\": \"Postman Atomic Workflow Test\",\n  \"urgent\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/appointments/book",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "appointments", "book"]
+        }
+      }
+    },
+    {
+      "name": "21. Complete Visit Duplicate Vaccine Rollback (F2 - 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate vaccine triggers 409 rollback', function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vaccineName\": \"FVRCP Core\",\n  \"vaccinationDate\": \"2026-04-22\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/appointments/{{createdAppointmentId}}/complete-visit",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "appointments", "{{createdAppointmentId}}", "complete-visit"]
+        }
+      }
+    },
+    {
+      "name": "22. Complete Visit & Record Vaccine Atomic Commit (F2 - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Atomic complete-visit commits with 200 OK', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vaccineName\": \"Postman Booster\",\n  \"vaccinationDate\": \"2026-12-28\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/appointments/{{createdAppointmentId}}/complete-visit",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "appointments", "{{createdAppointmentId}}", "complete-visit"]
         }
       }
     }

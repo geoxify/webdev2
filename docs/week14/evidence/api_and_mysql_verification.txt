@@ -1,0 +1,71 @@
+=== WEEK 14 LIVE API + MYSQL (vetclinic_db) VERIFICATION ===
+
+[Case 1] POST /api/owners invalid input -> HTTP 400
+{"status":400,"message":"Validation failed: phoneNumber: phoneNumber may contain only digits, spaces, +, -, and parentheses; firstName: firstName is required; phoneNumber: phoneNumber must be between 7 and 20 characters","timestamp":"2026-12-06T12:10:15.336025100Z","errors":[{"field":"phoneNumber","message":"phoneNumber may contain only digits, spaces, +, -, and parentheses"},{"field":"firstName","message":"firstName is required"},{"field":"phoneNumber","message":"phoneNumber must be between 7 and 20 characters"}]}
+
+[Case 2] POST /api/owners valid -> HTTP 201, Location=http://localhost:8080/api/owners/6
+{"id":6,"firstName":"Lucia","lastName":"Reyes","phoneNumber":"09175550199","petCount":0}
+MySQL owner row:
++----+------------+-----------+--------------+
+| id | first_name | last_name | phone_number |
++----+------------+-----------+--------------+
+|  6 | Lucia      | Reyes     | 09175550199  |
++----+------------+-----------+--------------+
+
+[Case 3a] PUT /api/owners/6 -> HTTP 200: {"id":6,"firstName":"Lucia Marie","lastName":"Reyes-Cruz","phoneNumber":"09175550222","petCount":0}
+[Case 3b] PATCH /api/owners/6 -> HTTP 200: {"id":6,"firstName":"Lucia Marie","lastName":"Reyes-Cruz","phoneNumber":"09175550333","petCount":0}
+
+[Case 4a] POST /api/pets valid -> HTTP 201: {"id":8,"microchipNumber":"MC-W14-LIVE-01","name":"Chibi","species":"Cat","breed":"Calico","age":1,"ownerId":6}
+[Case 4b] POST /api/pets duplicate microchip -> HTTP 409: {"status":409,"message":"A pet with microchipNumber 'MC-W14-LIVE-01' already exists.","timestamp":"2026-12-06T12:10:15.521985700Z","errors":null}
+
+[Case 5a] PUT /api/pets/8 -> HTTP 200: {"id":8,"microchipNumber":"MC-W14-LIVE-01","name":"Chibi Updated","species":"Cat","breed":"Japanese Bobtail","age":2,"ownerId":6}
+[Case 5b] PATCH /api/pets/8 -> HTTP 200: {"id":8,"microchipNumber":"MC-W14-LIVE-01","name":"Chibi Updated","species":"Cat","breed":"Japanese Bobtail","age":3,"ownerId":6}
+
+[Case 6a] DELETE /api/owners/6 while pet exists -> HTTP 409: {"status":409,"message":"Cannot delete Owner #6 (Lucia Marie Reyes-Cruz) because they still have registered pets.","timestamp":"2026-12-06T12:10:15.569171300Z","errors":null}
+
+[Case 7a] POST /api/appointments/book (urgent=true, server fee=500+250=750) -> HTTP 201: {"id":9,"appointmentDate":"2026-12-23T11:00:00","reasonForVisit":"Annual checkup & vaccine","status":"SCHEDULED","consultationFee":750.00,"petId":8,"petName":"Chibi Updated","species":"Cat","ownerId":6,"ownerName":"Lucia Marie Reyes-Cruz","veterinarianId":1,"veterinarianName":"Dr. Roberto Cruz","specialization":"General Practice & Surgery"}
+[Case 7b] DELETE /api/pets/8 while appointment exists -> HTTP 409: {"status":409,"message":"Cannot delete Pet #8 (Chibi Updated) because it has existing clinic appointment history.","timestamp":"2026-12-06T12:10:15.608836700Z","errors":null}
+
+[Case 8a] POST /api/appointments/9/complete-visit (SUCCESS) -> HTTP 200: {"id":9,"appointmentDate":"2026-12-23T11:00:00","reasonForVisit":"Annual checkup & vaccine","status":"COMPLETED","consultationFee":1100.00,"petId":8,"petName":"Chibi Updated","species":"Cat","ownerId":6,"ownerName":"Lucia Marie Reyes-Cruz","veterinarianId":1,"veterinarianName":"Dr. Roberto Cruz","specialization":"General Practice & Surgery"}
+MySQL both affected tables after SUCCESS commit:
++----+--------+-----------+------------------+
+| id | pet_id | status    | consultation_fee |
++----+--------+-----------+------------------+
+|  9 |      8 | COMPLETED |          1100.00 |
++----+--------+-----------+------------------+
++----+--------+--------------+------------------+
+| id | pet_id | vaccine_name | vaccination_date |
++----+--------+--------------+------------------+
+|  9 |      8 | FVRCP Live   | 2026-12-23       |
++----+--------+--------------+------------------+
+
+[Case 8b-before] MySQL BEFORE controlled post-write failure on appointment #10:
++----+--------+-----------+------------------+
+| id | pet_id | status    | consultation_fee |
++----+--------+-----------+------------------+
+| 10 |      8 | SCHEDULED |           650.00 |
++----+--------+-----------+------------------+
++-----------+
+| vax_count |
++-----------+
+|         1 |
++-----------+
+[Case 8b-action] POST /api/appointments/10/complete-visit (duplicate uk_pet_vaccine_date AFTER Write 1) -> HTTP 409: {"status":409,"message":"A vaccination record for this pet, vaccine name, and date already exists. Transaction rolled back.","timestamp":"2026-12-06T12:10:15.822458Z","errors":null}
+[Case 8b-after] MySQL AFTER rollback (appointment stays SCHEDULED at 650.00, vax_count stays 1):
++----+--------+-----------+------------------+
+| id | pet_id | status    | consultation_fee |
++----+--------+-----------+------------------+
+| 10 |      8 | SCHEDULED |           650.00 |
++----+--------+-----------+------------------+
++-----------+
+| vax_count |
++-----------+
+|         1 |
++-----------+
+
+[Case 9a] PATCH /api/appointments/10/cancel -> HTTP 200: {"id":10,"appointmentDate":"2026-12-24T15:00:00","reasonForVisit":"Duplicate vaccine rollback test","status":"CANCELLED","consultationFee":650.00,"petId":8,"petName":"Chibi Updated","species":"Cat","ownerId":6,"ownerName":"Lucia Marie Reyes-Cruz","veterinarianId":2,"veterinarianName":"Dr. Elena Torres","specialization":"Canine & Feline Internal Medicine"}
+[Case 9b] GET /api/owners/999999 -> HTTP 404: {"status":404,"message":"Owner with ID 999999 was not found.","timestamp":"2026-12-06T12:10:15.923683Z","errors":null}
+
+[Case 10a] DELETE /api/pets/8 -> HTTP 204
+[Case 10b] DELETE /api/owners/6 -> HTTP 204
+[Case 10c] GET /api/pets/8 after delete -> HTTP 404

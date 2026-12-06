@@ -315,9 +315,10 @@ Deletes an existing clinic pet by ID.
 
 | Code | Description |
 |---|---|
-| `204 No Content` | Pet deleted successfully (empty body). |
+| `204 No Content` | Pet deleted successfully (empty body; cascades `vaccination_record` rows). |
 | `400 Bad Request` | Invalid non-numeric `id` (`ErrorResponse`). |
 | `404 Not Found` | No pet exists with the specified `id` (`ErrorResponse`). |
+| `409 Conflict` | Pet has existing clinic `appointment` history (`ON DELETE RESTRICT` policy; `ErrorResponse`). |
 | `500 Internal Server Error` | Unexpected server error (`ErrorResponse`). |
 
 #### Example Request
@@ -558,4 +559,40 @@ Returns all `VaccinationRecordDTO` entries for the specified pet, or `404 Not Fo
 - `GET /api/appointments` → `200 OK` returning `List<AppointmentDTO>`
 - `GET /api/appointments/{id}` → `200 OK` returning `AppointmentDTO`, or `404 Not Found` (`ErrorResponse`)
 - `GET /api/appointments/pet/{petId}` → `200 OK` returning `List<AppointmentDTO>` for the specified pet, or `404 Not Found` if `petId` does not exist
-```
+
+---
+
+## Week 14 Owner CRUD & Atomic Business Workflows (F2)
+
+### 16. Create, Update, Patch, and Delete Owners (`/api/owners`)
+
+- **`POST /api/owners`** (`OwnerUpsertRequest`: `firstName`, `lastName`, `phoneNumber` 7–20 chars) → `201 Created` + `Location: /api/owners/{id}` + `OwnerDTO`, or `400 Bad Request` (`ErrorResponse` with `errors[]`).
+- **`PUT /api/owners/{id}`** (`OwnerUpsertRequest`: full replacement of all three owner fields) → `200 OK` + `OwnerDTO`, `400 Bad Request`, or `404 Not Found`.
+- **`PATCH /api/owners/{id}`** (`PatchOwnerRequest`: updates only non-null fields) → `200 OK` + `OwnerDTO`, `400 Bad Request`, or `404 Not Found`.
+- **`DELETE /api/owners/{id}`** → `204 No Content` (empty body) when owner has no pets; **`409 Conflict`** if the owner still has registered pets (`fk_pet_owner ON DELETE RESTRICT` policy); `404 Not Found` if missing.
+
+### 17. Book Clinic Appointment (Server-Priced & Pessimistically Locked)
+
+`POST /api/appointments/book`
+
+- **Request Body (`BookAppointmentRequest`):** `{ "petId": 2, "veterinarianId": 1, "appointmentDate": "2026-12-23T11:00:00", "reasonForVisit": "Annual checkup & vaccine", "urgent": true }`
+  - Client **cannot** supply `consultationFee` or `status`; the server derives base fee from veterinarian specialization (`500.00`–`700.00`), adds `250.00` when `urgent=true`, sets `status="SCHEDULED"`, locks `Veterinarian` (`SELECT ... FOR UPDATE`), enforces daily vet capacity (`<= 5` scheduled/day) and no exact-slot double-booking.
+- **Responses:** `201 Created` (`Location` + `AppointmentDTO`), `400 Bad Request`, `404 Not Found` (`petId` or `veterinarianId`), `409 Conflict` (double-booked or over daily capacity).
+
+### 18. Complete Visit & Record Administered Vaccine (Atomic 2-Table Workflow)
+
+`POST /api/appointments/{id}/complete-visit`
+
+- **Request Body (`CompleteVisitRequest`):** `{ "vaccineName": "FVRCP Live", "vaccinationDate": "2026-12-23" }`
+- **Atomic Transaction Behavior:** Inside a single `@Transactional` service boundary:
+  1. Locks the `appointment` row (`SELECT ... FOR UPDATE`) and verifies `status == 'SCHEDULED'`.
+  2. **Write 1:** Conditional `UPDATE appointment SET status = 'COMPLETED', consultation_fee = consultation_fee + 350.00 WHERE id = :id AND status = 'SCHEDULED'` (verifies `changedRows == 1`).
+  3. **Write 2:** Inserts `vaccination_record` for `appointment.pet_id`.
+  4. **Rollback Guarantee:** If Write 2 fails (e.g., duplicate `(pet_id, vaccine_name, vaccination_date)` violating `uk_pet_vaccine_date`), the runtime exception rolls back Write 1 completely and returns `409 Conflict`.
+- **Responses:** `200 OK` (`AppointmentDTO`), `400 Bad Request`, `404 Not Found`, `409 Conflict` (non-`SCHEDULED` status or duplicate vaccine rollback).
+
+### 19. Cancel Scheduled Appointment
+
+`PATCH /api/appointments/{id}/cancel`
+
+- **Responses:** `200 OK` (`AppointmentDTO` with `status="CANCELLED"`), `404 Not Found`, `409 Conflict` (if already `COMPLETED` or `CANCELLED`).
