@@ -10,21 +10,56 @@
   <header class="site-header">
     <div class="container header-inner">
       <div>
-        <p class="eyebrow">Veterinary Clinic Management System · F2 Full Browser CRUD &amp; Atomic Workflow</p>
+        <p class="eyebrow">Veterinary Clinic Management System · F3 Authentication, Roles &amp; CSRF Protection</p>
         <h1>Paws &amp; Care Clinic Directory</h1>
       </div>
       <div class="header-meta">
         <span class="api-badge" id="api-base-label">API: loading…</span>
+        <div class="user-session-bar hidden" id="auth-header-controls">
+          <span id="current-user-label">Signed in</span>
+          <span class="role-pill" id="current-role-pill">ROLE</span>
+          <button type="button" class="btn-header-logout" id="logout-btn">Sign Out</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <nav class="tab-bar" aria-label="Primary sections">
-      <button type="button" class="tab-btn active" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
-      <button type="button" class="tab-btn" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
-      <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Workflows</button>
-    </nav>
+    <!-- Authentication Gate (Session + CSRF, no hardcoded credentials) -->
+    <section id="auth-panel" class="panel-card auth-panel">
+      <div class="panel-header">
+        <h2>Clinic Portal Sign In</h2>
+        <span class="meta-pill">HttpOnly Session + CSRF</span>
+      </div>
+      <p class="helper-note">
+        Sign in with a clinic account provisioned in MySQL (<code>clinic_user</code>, BCrypt-hashed).
+        All API requests and role permissions are enforced on the server.
+      </p>
+      <div id="auth-status" class="status-banner" role="status" aria-live="polite"></div>
+      <form id="login-form" class="auth-stack" novalidate>
+        <div class="field">
+          <label for="login-username-input">Username *</label>
+          <input type="text" id="login-username-input" name="username" autocomplete="username" maxlength="50" required>
+        </div>
+        <div class="field">
+          <label for="login-password-input">Password *</label>
+          <input type="password" id="login-password-input" name="password" autocomplete="current-password" maxlength="128" required>
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary" id="login-submit-btn">Sign In</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="app-workspace" class="hidden">
+      <div id="role-banner" class="role-notice" role="status"></div>
+
+      <nav class="tab-bar" aria-label="Primary sections">
+        <button type="button" class="tab-btn active" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
+        <button type="button" class="tab-btn" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
+        <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Workflows</button>
+        <button type="button" class="tab-btn" data-tab="reports-panel" id="tab-reports">Clinic Reports</button>
+      </nav>
 
     <!-- TAB 1: Pets List, Form & Detail -->
     <section id="pets-panel" class="tab-section active">
@@ -72,7 +107,7 @@
       </div>
 
       <!-- Pet Create / Edit Form -->
-      <div class="panel-card form-card">
+      <div class="panel-card form-card" id="pet-form-card">
         <div class="panel-header">
           <h2 id="pet-form-title">Register New Pet</h2>
           <span class="meta-pill" id="pet-form-mode">Create Mode (POST)</span>
@@ -195,7 +230,7 @@
 
     <!-- TAB 2: Owners Directory & CRUD -->
     <section id="owners-panel" class="tab-section hidden">
-      <div class="panel-card form-card">
+      <div class="panel-card form-card" id="owner-form-card">
         <div class="panel-header">
           <h2 id="owner-form-title">Register New Owner</h2>
           <span class="meta-pill" id="owner-form-mode">Create Mode (POST)</span>
@@ -272,7 +307,7 @@
     <section id="schedule-panel" class="tab-section hidden">
       <div class="split-layout">
         <!-- Workflow 1: Book Clinic Appointment -->
-        <div class="panel-card form-card">
+        <div class="panel-card form-card" id="book-appt-card">
           <div class="panel-header">
             <h2>Book Clinic Appointment</h2>
             <span class="meta-pill">Server-Priced &amp; Locked</span>
@@ -316,7 +351,7 @@
         </div>
 
         <!-- Workflow 2: Atomic Complete Visit + Record Vaccination -->
-        <div class="panel-card form-card">
+        <div class="panel-card form-card" id="complete-visit-card">
           <div class="panel-header">
             <h2>Complete Visit &amp; Record Vaccine</h2>
             <span class="meta-pill">Atomic 2-Table Tx</span>
@@ -400,6 +435,38 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: Clinic Reports (MANAGER & READER only) -->
+    <section id="reports-panel" class="tab-section hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>Veterinarian Workload Report</h2>
+          <button type="button" class="btn btn-outline" id="reload-reports-btn">Refresh Report</button>
+        </div>
+        <p class="helper-note">
+          Read-only operational summary aligned with INFOMAN1 <code>v_veterinarian_workload</code>
+          (restricted to <code>ROLE_MANAGER</code> and <code>ROLE_READER</code>).
+        </p>
+        <div id="reports-status" class="status-banner" role="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Veterinarian workload report">
+            <thead>
+              <tr>
+                <th>Vet ID</th>
+                <th>Veterinarian</th>
+                <th>Specialization</th>
+                <th>License</th>
+                <th>Total Appts</th>
+                <th>Scheduled</th>
+                <th>Total Fee Billed</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    </div>
   </main>
 
   <!-- Deliberate Confirmation Modal -->

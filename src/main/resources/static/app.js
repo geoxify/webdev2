@@ -1,4 +1,5 @@
 const API_BASE = window.APP_CONFIG?.API_BASE ?? "http://localhost:8080";
+const FETCH_CREDENTIALS = API_BASE ? "include" : "same-origin";
 
 const state = {
   page: 0,
@@ -9,7 +10,10 @@ const state = {
   selectedOwnerId: null,
   editingPetId: null,
   editingOwnerId: null,
+  currentUser: null,
+  csrf: null,
   inFlight: {
+    login: false,
     petSubmit: false,
     ownerSubmit: false,
     bookAppt: false,
@@ -18,20 +22,59 @@ const state = {
   }
 };
 
+function isManager() {
+  return state.currentUser?.role === "ROLE_MANAGER";
+}
+
+function isReader() {
+  return state.currentUser?.role === "ROLE_READER";
+}
+
+function isOwnerRole() {
+  return state.currentUser?.role === "ROLE_OWNER";
+}
+
+async function fetchCsrfToken() {
+  const response = await fetch(`${API_BASE}/api/auth/csrf`, {
+    method: "GET",
+    credentials: FETCH_CREDENTIALS,
+    headers: { Accept: "application/json" }
+  });
+  if (!response.ok) {
+    throw new Error(`Unable to fetch CSRF token (${response.status})`);
+  }
+  const csrf = await response.json();
+  state.csrf = csrf;
+  return csrf;
+}
+
 /**
- * Unified HTTP helper handling JSON responses, 204 No Content, ErrorResponse field errors,
+ * Unified HTTP helper handling session credentials, CSRF tokens on mutations,
+ * JSON responses, 204 No Content, ErrorResponse field errors, 401 session recovery,
  * non-JSON server error bodies, and network failures safely.
  */
 async function request(path, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
+
+  if (isMutation && !state.csrf?.token) {
+    await fetchCsrfToken();
+  }
+
   const headers = {
     Accept: "application/json",
     ...(options.headers || {})
   };
+  if (isMutation && state.csrf?.headerName && state.csrf?.token && !options.skipCsrf) {
+    headers[state.csrf.headerName] = state.csrf.token;
+  }
 
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
       ...options,
+      method,
+      credentials: FETCH_CREDENTIALS,
       headers
     });
   } catch {
@@ -60,6 +103,11 @@ async function request(path, options = {}) {
     } else if (typeof body === "string" && body.trim() !== "" && !body.trim().startsWith("<")) {
       message = body.trim();
     }
+
+    if (response.status === 401 && !options.skipAuthRecovery) {
+      showSignedOutShell("Session expired or authentication required (401). Please sign in again.", "error");
+    }
+
     const err = new Error(message);
     err.status = response.status;
     err.details = body;
@@ -492,10 +540,14 @@ async function loadPets() {
       const actionGroup = document.createElement("div");
       actionGroup.className = "row-actions";
       actionGroup.append(
-        createActionButton("Inspect", "btn btn-outline btn-sm", () => loadPetDetail(pet.id)),
-        createActionButton("Edit", "btn btn-secondary btn-sm", () => startEditPet(pet.id)),
-        createActionButton("Delete", "btn btn-danger-outline btn-sm", () => handleDeletePet(pet))
+        createActionButton("Inspect", "btn btn-outline btn-sm", () => loadPetDetail(pet.id))
       );
+      if (isManager()) {
+        actionGroup.append(
+          createActionButton("Edit", "btn btn-secondary btn-sm", () => startEditPet(pet.id)),
+          createActionButton("Delete", "btn btn-danger-outline btn-sm", () => handleDeletePet(pet))
+        );
+      }
       actionTd.append(actionGroup);
       tr.append(actionTd);
 
@@ -816,10 +868,14 @@ async function loadOwners() {
       const actionGroup = document.createElement("div");
       actionGroup.className = "row-actions";
       actionGroup.append(
-        createActionButton("View Pets", "btn btn-outline btn-sm", () => loadOwnerDetail(owner.id)),
-        createActionButton("Edit", "btn btn-secondary btn-sm", () => startEditOwner(owner.id)),
-        createActionButton("Delete", "btn btn-danger-outline btn-sm", () => handleDeleteOwner(owner))
+        createActionButton("View Pets", "btn btn-outline btn-sm", () => loadOwnerDetail(owner.id))
       );
+      if (isManager()) {
+        actionGroup.append(
+          createActionButton("Edit", "btn btn-secondary btn-sm", () => startEditOwner(owner.id)),
+          createActionButton("Delete", "btn btn-danger-outline btn-sm", () => handleDeleteOwner(owner))
+        );
+      }
       actionTd.append(actionGroup);
       tr.append(actionTd);
       tbody.append(tr);
@@ -1112,7 +1168,7 @@ async function loadScheduleData() {
         statusTd.append(badge);
 
         const actionTd = document.createElement("td");
-        if (a.status === "SCHEDULED") {
+        if (a.status === "SCHEDULED" && isManager()) {
           const actionGroup = document.createElement("div");
           actionGroup.className = "row-actions";
           actionGroup.append(
@@ -1170,6 +1226,160 @@ async function loadScheduleData() {
   }
 }
 
+function showSignedOutShell(message = "Sign in to access the veterinary clinic portal.", variant = "") {
+  state.currentUser = null;
+  state.selectedPetId = null;
+  state.selectedOwnerId = null;
+  resetPetFormToCreateMode(true);
+  resetOwnerFormToCreateMode(true);
+
+  document.querySelector("#auth-header-controls").classList.add("hidden");
+  document.querySelector("#current-user-label").textContent = "Signed out";
+  document.querySelector("#current-role-pill").textContent = "—";
+  document.querySelector("#app-workspace").classList.add("hidden");
+  document.querySelector("#auth-panel").classList.remove("hidden");
+  document.querySelector("#pets-table-body").replaceChildren();
+  document.querySelector("#owners-table-body").replaceChildren();
+  document.querySelector("#appointments-table-body").replaceChildren();
+  document.querySelector("#reports-table-body").replaceChildren();
+  document.querySelector("#pet-detail-content").classList.add("hidden");
+  document.querySelector("#owner-detail-content").classList.add("hidden");
+  setBanner(document.querySelector("#auth-status"), message, variant);
+}
+
+function applyRoleVisibility() {
+  const manager = isManager();
+  const reader = isReader();
+  const ownerRole = isOwnerRole();
+
+  document.querySelector("#pet-form-card").classList.toggle("hidden", !manager);
+  document.querySelector("#owner-form-card").classList.toggle("hidden", !manager);
+  document.querySelector("#book-appt-card").classList.toggle("hidden", !manager);
+  document.querySelector("#complete-visit-card").classList.toggle("hidden", !manager);
+  document.querySelector("#pet-patch-age-form").classList.toggle("hidden", reader);
+  document.querySelector("#tab-reports").classList.toggle("hidden", ownerRole);
+
+  const roleBanner = document.querySelector("#role-banner");
+  if (manager) {
+    roleBanner.textContent = "Role: ROLE_MANAGER — Full clinic CRUD, appointment booking, and atomic visit workflows enabled.";
+  } else if (reader) {
+    roleBanner.textContent = "Role: ROLE_READER — Read-only clinic & reports access. Write actions are hidden in UI and rejected (403) by the backend.";
+  } else if (ownerRole) {
+    roleBanner.textContent = `Role: ROLE_OWNER (Owner #${state.currentUser?.ownerId ?? "N/A"}) — Scoped to your own profile & pets. Cross-owner access and clinic-wide edits are rejected (403) by the backend.`;
+  } else {
+    roleBanner.textContent = "";
+  }
+}
+
+async function enterAuthenticatedApp(user) {
+  state.currentUser = user;
+  document.querySelector("#auth-panel").classList.add("hidden");
+  document.querySelector("#app-workspace").classList.remove("hidden");
+  document.querySelector("#auth-header-controls").classList.remove("hidden");
+  document.querySelector("#current-user-label").textContent = `${user.displayName} (@${user.username})`;
+  document.querySelector("#current-role-pill").textContent = user.role;
+
+  applyRoleVisibility();
+
+  // Ensure default active tab is visible for current role
+  const petsTab = document.querySelector("#tab-pets");
+  petsTab.click();
+
+  await Promise.allSettled([
+    loadOwnerSelectorOptions(),
+    loadSpeciesOptions(),
+    loadPets()
+  ]);
+}
+
+async function loadWorkloadReport() {
+  const statusEl = document.querySelector("#reports-status");
+  const tbody = document.querySelector("#reports-table-body");
+  tbody.replaceChildren();
+  setBanner(statusEl, "Loading veterinarian workload report…");
+
+  try {
+    const rows = await request("/api/reports/workload");
+    if (!Array.isArray(rows) || rows.length === 0) {
+      setBanner(statusEl, "No workload metrics available.", "empty");
+      return;
+    }
+    setBanner(statusEl, "");
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      tr.append(
+        createCell(String(r.veterinarianId)),
+        createCell(r.veterinarianName),
+        createCell(r.specialization),
+        createCell(r.licenseNumber),
+        createCell(String(r.totalAppointments)),
+        createCell(String(r.scheduledCount)),
+        createCell(`₱${Number(r.totalFeeBilled).toFixed(2)}`)
+      );
+      tbody.append(tr);
+    }
+  } catch (error) {
+    setBanner(statusEl, `Error (${error.status || "?"}): ${error.message}`, "error");
+  }
+}
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  if (state.inFlight.login) return;
+
+  const statusEl = document.querySelector("#auth-status");
+  const submitBtn = document.querySelector("#login-submit-btn");
+  const usernameInput = document.querySelector("#login-username-input");
+  const passwordInput = document.querySelector("#login-password-input");
+
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!username || !password) {
+    setBanner(statusEl, "Both username and password are required.", "error");
+    return;
+  }
+
+  state.inFlight.login = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Signing in…";
+  setBanner(statusEl, "Verifying credentials…");
+
+  try {
+    await fetchCsrfToken();
+    const user = await request("/api/auth/login", {
+      method: "POST",
+      skipAuthRecovery: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    passwordInput.value = "";
+    // Fetch rotated post-authentication CSRF token
+    await fetchCsrfToken();
+    await enterAuthenticatedApp(user);
+  } catch (error) {
+    setBanner(statusEl, error.message || "Sign in failed.", "error");
+  } finally {
+    state.inFlight.login = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Sign In";
+  }
+}
+
+async function handleLogout() {
+  try {
+    await request("/api/auth/logout", {
+      method: "POST",
+      skipAuthRecovery: true
+    });
+  } catch {
+    // Clear UI state regardless
+  }
+  state.csrf = null;
+  await fetchCsrfToken().catch(() => {});
+  showSignedOutShell("Signed out successfully.", "success");
+}
+
 /* ============================================================================
  * Tabs & Event Wiring
  * ========================================================================== */
@@ -1188,18 +1398,25 @@ function initTabs() {
         sec.classList.toggle("hidden", sec.id !== targetId);
         sec.classList.toggle("active", sec.id === targetId);
       }
+      if (!state.currentUser) return;
       if (targetId === "pets-panel") {
         loadOwnerSelectorOptions();
       } else if (targetId === "owners-panel") {
         loadOwners();
       } else if (targetId === "schedule-panel") {
         loadScheduleData();
+      } else if (targetId === "reports-panel") {
+        loadWorkloadReport();
       }
     });
   }
 }
 
 function initEventHandlers() {
+  document.querySelector("#login-form").addEventListener("submit", handleLoginSubmit);
+  document.querySelector("#logout-btn").addEventListener("click", handleLogout);
+  document.querySelector("#reload-reports-btn").addEventListener("click", loadWorkloadReport);
+
   document.querySelector("#pet-filter-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const customSpecies = document.querySelector("#custom-species-input").value.trim();
@@ -1259,13 +1476,22 @@ function initEventHandlers() {
   document.querySelector("#complete-visit-form").addEventListener("submit", handleCompleteVisitSubmit);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const apiLabel = document.querySelector("#api-base-label");
   apiLabel.textContent = `API: ${API_BASE || window.location.origin} (${API_BASE ? "Cross-Origin" : "Same-Origin"})`;
 
   initTabs();
   initEventHandlers();
-  loadOwnerSelectorOptions();
-  loadSpeciesOptions();
-  loadPets();
+
+  try {
+    await fetchCsrfToken();
+    const user = await request("/api/auth/me", { skipAuthRecovery: true });
+    await enterAuthenticatedApp(user);
+  } catch (error) {
+    if (error.status === 401) {
+      showSignedOutShell("Sign in with your clinic account to access patient records.");
+    } else {
+      showSignedOutShell(error.message || "Unable to connect to clinic API.", "error");
+    }
+  }
 });
