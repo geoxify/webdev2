@@ -26,6 +26,14 @@ public class UserLifecycleRunner implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
+        Long existingCount = entityManager
+                .createQuery("SELECT COUNT(u) FROM User u WHERE u.username = :username", Long.class)
+                .setParameter("username", "jdoe")
+                .getSingleResult();
+        if (existingCount > 0) {
+            return;
+        }
+
         // 1. Create a new User instance (Transient)
         User user = new User("jdoe", "jdoe@example.com", LocalDateTime.now());
         log.info("1. [Transient] Created user: {}, managed={}", user, entityManager.contains(user));
