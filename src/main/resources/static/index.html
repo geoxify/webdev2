@@ -10,7 +10,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div>
-        <p class="eyebrow">Veterinary Clinic Management System · F1 Connected Read Portal</p>
+        <p class="eyebrow">Veterinary Clinic Management System · F2 Full Browser CRUD &amp; Atomic Workflow</p>
         <h1>Paws &amp; Care Clinic Directory</h1>
       </div>
       <div class="header-meta">
@@ -23,10 +23,10 @@
     <nav class="tab-bar" aria-label="Primary sections">
       <button type="button" class="tab-btn active" data-tab="pets-panel" id="tab-pets">Patients (Pets)</button>
       <button type="button" class="tab-btn" data-tab="owners-panel" id="tab-owners">Owners Directory</button>
-      <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Vets</button>
+      <button type="button" class="tab-btn" data-tab="schedule-panel" id="tab-schedule">Appointments &amp; Workflows</button>
     </nav>
 
-    <!-- TAB 1: Pets List & Detail -->
+    <!-- TAB 1: Pets List, Form & Detail -->
     <section id="pets-panel" class="tab-section active">
       <div class="controls-card">
         <form id="pet-filter-form" class="controls-grid">
@@ -71,11 +71,63 @@
         </form>
       </div>
 
+      <!-- Pet Create / Edit Form -->
+      <div class="panel-card form-card">
+        <div class="panel-header">
+          <h2 id="pet-form-title">Register New Pet</h2>
+          <span class="meta-pill" id="pet-form-mode">Create Mode (POST)</span>
+        </div>
+        <div id="pet-form-status" class="status-banner" role="status" aria-live="polite"></div>
+
+        <form id="pet-crud-form" class="crud-grid" novalidate>
+          <div class="field">
+            <label for="pet-microchip-input">Microchip Number *</label>
+            <input type="text" id="pet-microchip-input" name="microchipNumber" maxlength="50" placeholder="e.g. MC-2026-101" required>
+            <span class="field-error" data-pet-error="microchipNumber"></span>
+          </div>
+          <div class="field">
+            <label for="pet-name-input">Pet Name *</label>
+            <input type="text" id="pet-name-input" name="name" maxlength="100" placeholder="e.g. Mochi" required>
+            <span class="field-error" data-pet-error="name"></span>
+          </div>
+          <div class="field">
+            <label for="pet-species-input">Species *</label>
+            <input type="text" id="pet-species-input" name="species" maxlength="50" placeholder="e.g. Cat, Dog" required>
+            <span class="field-error" data-pet-error="species"></span>
+          </div>
+          <div class="field">
+            <label for="pet-breed-input">Breed</label>
+            <input type="text" id="pet-breed-input" name="breed" maxlength="100" placeholder="Optional">
+            <span class="field-error" data-pet-error="breed"></span>
+          </div>
+          <div class="field">
+            <label for="pet-age-input">Age (Years)</label>
+            <input type="number" id="pet-age-input" name="age" min="0" step="1" placeholder="Optional (>= 0)">
+            <span class="field-error" data-pet-error="age"></span>
+          </div>
+          <div class="field">
+            <label for="pet-owner-input">Registered Owner</label>
+            <select id="pet-owner-input" name="ownerId">
+              <option value="">— Unassigned —</option>
+            </select>
+            <span class="field-error" data-pet-error="ownerId"></span>
+          </div>
+          <div class="actions-row form-actions-wide">
+            <button type="submit" class="btn btn-primary" id="pet-submit-btn">Register Pet</button>
+            <button type="button" class="btn btn-secondary hidden" id="pet-cancel-edit-btn">Cancel Edit</button>
+            <button type="button" class="btn btn-secondary" id="pet-clear-btn">Clear</button>
+          </div>
+        </form>
+      </div>
+
       <div class="split-layout">
         <div class="panel-card">
           <div class="panel-header">
             <h2>Registered Clinic Pets</h2>
-            <span class="meta-pill" id="pets-count-pill">0 total</span>
+            <div class="header-actions">
+              <span class="meta-pill" id="pets-count-pill">0 total</span>
+              <button type="button" class="btn btn-outline btn-sm" id="reload-pets-btn">Refresh</button>
+            </div>
           </div>
 
           <div id="pets-status" class="status-banner" role="status" aria-live="polite"></div>
@@ -90,7 +142,7 @@
                   <th>Species</th>
                   <th>Breed</th>
                   <th>Age</th>
-                  <th>Action</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="pets-table-body"></tbody>
@@ -115,6 +167,13 @@
           <div id="pet-detail-content" class="detail-body hidden">
             <dl class="detail-grid" id="pet-detail-fields"></dl>
 
+            <form id="pet-patch-age-form" class="inline-patch-row">
+              <label for="pet-patch-age-input">Quick Update Age (PATCH):</label>
+              <input type="number" id="pet-patch-age-input" min="0" step="1" required>
+              <button type="submit" class="btn btn-outline btn-sm" id="pet-patch-age-btn">Patch Age</button>
+            </form>
+            <div id="pet-patch-status" class="status-banner" role="status" aria-live="polite"></div>
+
             <div class="sub-block">
               <h3>Owner Information</h3>
               <div id="pet-owner-info" class="muted-box"></div>
@@ -134,8 +193,39 @@
       </div>
     </section>
 
-    <!-- TAB 2: Owners Directory -->
+    <!-- TAB 2: Owners Directory & CRUD -->
     <section id="owners-panel" class="tab-section hidden">
+      <div class="panel-card form-card">
+        <div class="panel-header">
+          <h2 id="owner-form-title">Register New Owner</h2>
+          <span class="meta-pill" id="owner-form-mode">Create Mode (POST)</span>
+        </div>
+        <div id="owner-form-status" class="status-banner" role="status" aria-live="polite"></div>
+
+        <form id="owner-crud-form" class="crud-grid" novalidate>
+          <div class="field">
+            <label for="owner-first-name-input">First Name *</label>
+            <input type="text" id="owner-first-name-input" name="firstName" maxlength="50" placeholder="e.g. Lucia" required>
+            <span class="field-error" data-owner-error="firstName"></span>
+          </div>
+          <div class="field">
+            <label for="owner-last-name-input">Last Name *</label>
+            <input type="text" id="owner-last-name-input" name="lastName" maxlength="50" placeholder="e.g. Reyes" required>
+            <span class="field-error" data-owner-error="lastName"></span>
+          </div>
+          <div class="field">
+            <label for="owner-phone-input">Phone Number *</label>
+            <input type="tel" id="owner-phone-input" name="phoneNumber" maxlength="20" placeholder="e.g. 09175550199" required>
+            <span class="field-error" data-owner-error="phoneNumber"></span>
+          </div>
+          <div class="actions-row form-actions-wide">
+            <button type="submit" class="btn btn-primary" id="owner-submit-btn">Register Owner</button>
+            <button type="button" class="btn btn-secondary hidden" id="owner-cancel-edit-btn">Cancel Edit</button>
+            <button type="button" class="btn btn-secondary" id="owner-clear-btn">Clear</button>
+          </div>
+        </form>
+      </div>
+
       <div class="split-layout">
         <div class="panel-card">
           <div class="panel-header">
@@ -151,7 +241,7 @@
                   <th>Full Name</th>
                   <th>Phone</th>
                   <th>Pets</th>
-                  <th>Action</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="owners-table-body"></tbody>
@@ -178,8 +268,89 @@
       </div>
     </section>
 
-    <!-- TAB 3: Appointments & Veterinarians -->
+    <!-- TAB 3: Appointments, Veterinarians & Atomic Business Workflows -->
     <section id="schedule-panel" class="tab-section hidden">
+      <div class="split-layout">
+        <!-- Workflow 1: Book Clinic Appointment -->
+        <div class="panel-card form-card">
+          <div class="panel-header">
+            <h2>Book Clinic Appointment</h2>
+            <span class="meta-pill">Server-Priced &amp; Locked</span>
+          </div>
+          <div id="book-appt-status" class="status-banner" role="status" aria-live="polite"></div>
+          <form id="book-appt-form" class="crud-grid" novalidate>
+            <div class="field">
+              <label for="appt-pet-input">Patient (Pet) *</label>
+              <select id="appt-pet-input" name="petId" required>
+                <option value="">Select pet…</option>
+              </select>
+              <span class="field-error" data-book-error="petId"></span>
+            </div>
+            <div class="field">
+              <label for="appt-vet-input">Veterinarian *</label>
+              <select id="appt-vet-input" name="veterinarianId" required>
+                <option value="">Select veterinarian…</option>
+              </select>
+              <span class="field-error" data-book-error="veterinarianId"></span>
+            </div>
+            <div class="field">
+              <label for="appt-date-input">Date &amp; Time *</label>
+              <input type="datetime-local" id="appt-date-input" name="appointmentDate" required>
+              <span class="field-error" data-book-error="appointmentDate"></span>
+            </div>
+            <div class="field">
+              <label for="appt-reason-input">Reason for Visit *</label>
+              <input type="text" id="appt-reason-input" name="reasonForVisit" maxlength="255" placeholder="e.g. Annual checkup &amp; booster" required>
+              <span class="field-error" data-book-error="reasonForVisit"></span>
+            </div>
+            <div class="checkbox-field form-actions-wide">
+              <label class="checkbox-label" for="appt-urgent-input">
+                <input type="checkbox" id="appt-urgent-input" name="urgent">
+                Urgent triage priority (+₱250.00 server-computed surcharge)
+              </label>
+            </div>
+            <div class="actions-row form-actions-wide">
+              <button type="submit" class="btn btn-primary" id="book-appt-submit-btn">Book Appointment</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Workflow 2: Atomic Complete Visit + Record Vaccination -->
+        <div class="panel-card form-card">
+          <div class="panel-header">
+            <h2>Complete Visit &amp; Record Vaccine</h2>
+            <span class="meta-pill">Atomic 2-Table Tx</span>
+          </div>
+          <p class="helper-note">
+            Single atomic transaction: updates <code>appointment</code> (<code>COMPLETED</code> + ₱350.00 server fee)
+            and inserts <code>vaccination_record</code>. Any post-write conflict rolls back both tables.
+          </p>
+          <div id="complete-visit-status" class="status-banner" role="status" aria-live="polite"></div>
+          <form id="complete-visit-form" class="crud-grid" novalidate>
+            <div class="field form-actions-wide">
+              <label for="visit-appt-input">Scheduled Appointment *</label>
+              <select id="visit-appt-input" name="appointmentId" required>
+                <option value="">Select a SCHEDULED appointment…</option>
+              </select>
+              <span class="field-error" data-visit-error="appointmentId"></span>
+            </div>
+            <div class="field">
+              <label for="visit-vaccine-input">Vaccine Administered *</label>
+              <input type="text" id="visit-vaccine-input" name="vaccineName" maxlength="100" placeholder="e.g. Anti-Rabies Booster" required>
+              <span class="field-error" data-visit-error="vaccineName"></span>
+            </div>
+            <div class="field">
+              <label for="visit-date-input">Vaccination Date *</label>
+              <input type="date" id="visit-date-input" name="vaccinationDate" required>
+              <span class="field-error" data-visit-error="vaccinationDate"></span>
+            </div>
+            <div class="actions-row form-actions-wide">
+              <button type="submit" class="btn btn-primary" id="complete-visit-submit-btn">Complete Visit &amp; Save Vaccine</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
       <div class="stack-layout">
         <div class="panel-card">
           <div class="panel-header">
@@ -199,6 +370,7 @@
                   <th>Reason</th>
                   <th>Fee</th>
                   <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="appointments-table-body"></tbody>
@@ -229,6 +401,18 @@
       </div>
     </section>
   </main>
+
+  <!-- Deliberate Confirmation Modal -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="confirm-dialog-body">
+      <h2 id="confirm-dialog-title">Confirm Action</h2>
+      <p id="confirm-dialog-message"></p>
+      <div class="confirm-dialog-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-proceed-btn">Confirm</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
