@@ -1,8 +1,37 @@
 # Veterinary Clinic & Student Enrollment REST API Documentation
 
-**Base URL:** `http://localhost:8080`  
+**Base URL:** `http://localhost:8080` (or configured `SERVER_PORT` / same-origin release host)  
 **Content-Type:** `application/json`  
-**CORS Policy:** `/api/**` allows configured development origins (`http://localhost:3000`, `http://localhost:5500` via `app.cors.allowed-origins`) with methods `GET, POST, PUT, PATCH, DELETE, OPTIONS`, all headers, and credentials.
+**Authentication & CSRF:** All domain and report endpoints (`/api/pets/**`, `/api/owners/**`, `/api/appointments/**`, `/api/veterinarians`, `/api/reports/**`, `/api/auth/me`) require an authenticated `HttpSession` (`JSESSIONID`, `HttpOnly`, `SameSite=Lax`). All mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) require a valid `X-CSRF-TOKEN` header obtained from `GET /api/auth/csrf` (rotated on login).  
+**CORS Policy:** `/api/**` allows configured origins (`CORS_ALLOWED_ORIGINS` / `app.cors.allowed-origins`, defaulting to `http://localhost:3000,http://localhost:5500` in dev and `http://localhost:8080` in `release` profile) with methods `GET, POST, PUT, PATCH, DELETE, OPTIONS`, all headers, and credentials (`allowCredentials=true`).
+
+---
+
+## Health & Smoke Check Endpoint (`/api/health`)
+
+### 0. Application & Database Readiness Probe
+
+`GET /api/health` *(public — no session required)*
+
+Performs a lightweight `SELECT 1` connectivity check against the configured MySQL datasource without exposing JDBC URLs, usernames, stack traces, or internal configuration.
+
+#### Response Codes
+
+| Code | Description |
+|---|---|
+| `200 OK` | Application and MySQL datasource are reachable (`{ "status": "UP", "database": "UP" }`). |
+| `503 Service Unavailable` | Application is running but MySQL probe failed (`{ "status": "DEGRADED", "database": "DOWN" }`). |
+
+#### Example Response (`200 OK`)
+
+```json
+{
+  "status": "UP",
+  "database": "UP"
+}
+```
+
+> **Note:** `/api/health` verifies startup and database reachability only. Functional release verification still requires authenticated workflow checks (login, CRUD, report, and atomic transaction).
 
 ---
 

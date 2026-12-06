@@ -25,9 +25,67 @@
       "key": "createdAppointmentId",
       "value": "5",
       "type": "string"
+    },
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
+    {
+      "name": "0. Health & DB Probe (F5 - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health probe returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Status and database are UP', function () {",
+              "    pm.expect(json.status).to.eql('UP');",
+              "    pm.expect(json.database).to.eql('UP');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "0b. Fetch CSRF Token (F3/F5 - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CSRF endpoint returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('csrfToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/csrf",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "csrf"]
+        }
+      }
+    },
     {
       "name": "1. Create Pet (Happy Path - 201)",
       "event": [
@@ -707,6 +765,29 @@
           "raw": "{{baseUrl}}/api/appointments/{{createdAppointmentId}}/complete-visit",
           "host": ["{{baseUrl}}"],
           "path": ["api", "appointments", "{{createdAppointmentId}}", "complete-visit"]
+        }
+      }
+    },
+    {
+      "name": "23. Veterinarian Workload Report (F3/F5 - 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Report returns 200 OK for MANAGER/READER', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reports/workload",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "reports", "workload"]
         }
       }
     }

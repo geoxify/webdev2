@@ -1,0 +1,19 @@
+=== RELEASE PACKAGED JAR RESTART PERSISTENCE & POLICY CHECK (http://localhost:8080 -> vetclinic_db) ===
+1) GET /api/health after restart -> {"status":"UP","database":"UP"}
+2) Anonymous GET /api/pets/13 -> HTTP 401
+3) Post-restart login -> user=clinic_manager, role=ROLE_MANAGER
+4) Persisted Pet #13 -> name='MochiRel Updated', microchip='MC-W17-REL-01', age=3
+5) Persisted Appointments for Pet #13 -> count=2 (id=15:SCHEDULED:750, id=14:COMPLETED:1100)
+6) Persisted Vaccination for Pet #13 -> count=1, vaccine='FVRCP Booster', date=2026-12-30
+7) DELETE /api/pets/13 (has appointment history) -> HTTP 409 (delete-protect enforced)
+8) Create & DELETE /api/pets/14 (TempDelRel, 0 appointments) -> HTTP 204
+9) ROLE_READER POST /api/pets with valid CSRF -> HTTP 403
+10) Post-logout GET /api/auth/me -> HTTP 401
+
+=== PACKAGED JAR RESTART LOG EXCERPT (sanitized) ===
+2026-12-06T21:17:02.854+08:00  INFO 18232 --- [webdev2] [           main] com.example.webdev2.Webdev2Application   : Starting Webdev2Application v0.0.1-SNAPSHOT using Java 24.0.2 with PID 18232 (C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2\target\webdev2-0.0.1-SNAPSHOT.jar started by geo in C:\Users\geo\.gemini\antigravity\brain\bb3c0290-221d-4471-8327-178cefa9577a\scratch\clean_run_main)
+2026-12-06T21:17:05.179+08:00  INFO 18232 --- [webdev2] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T21:17:05.462+08:00  INFO 18232 --- [webdev2] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@225ddf5f
+2026-12-06T21:17:05.481+08:00  INFO 18232 --- [webdev2] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T21:17:08.620+08:00  INFO 18232 --- [webdev2] [           main] com.example.webdev2.Webdev2Application   : Started Webdev2Application in 6.242 seconds (process running for 6.863)
+2026-12-06T21:17:08.744+08:00  INFO 18232 --- [webdev2] [           main] c.example.webdev2.runner.PetDataSeeder   : Task 1 Smoke Test � petRepository.findAll() returned 7 records: [Pet{id=1, microchipNumber='MC-2026-001', name='Bantay', species='Dog', breed='Aspin'}, Pet{id=2, microchipNumber='MC-2026-002', name='Luna', species='Cat', breed='Siamese'}, Pet{id=3, microchipNumber='MC-2026-003', name='Milo', species='Dog', breed='Golden Retriever'}, Pet{id=4, microchipNumber='MC-2026-004', name='Coco', species='Parrot', breed='African Grey'}, Pet{id=5, microchipNumber='MC-2026-005', name='Max', species='Dog', breed='Beagle'}, Pet{id=6, microchipNumber='MC-2026-006', name='Bella', species='Cat', breed='Persian'}, Pet{id=13, microchipNumber='MC-W17-REL-01', name='MochiRel Updated', species='Cat', breed='Scottish Fold'}]
