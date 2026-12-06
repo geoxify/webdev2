@@ -6,6 +6,7 @@ import jakarta.persistence.PersistenceContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,8 +15,10 @@ import java.time.LocalDateTime;
 /**
  * Startup runner that demonstrates JPA entity lifecycle states:
  * Transient -> Managed -> Detached (without merging back).
+ * Disabled by default for the Veterinary Clinic schema; enable with {@code app.lab-demos.enabled=true}.
  */
 @Component
+@ConditionalOnProperty(name = "app.lab-demos.enabled", havingValue = "true", matchIfMissing = false)
 public class UserLifecycleRunner implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(UserLifecycleRunner.class);

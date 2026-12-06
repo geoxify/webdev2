@@ -36,7 +36,7 @@ public class PetDataSeeder implements CommandLineRunner {
                     new Pet("MC-2026-006", "Bella", "Cat", "Persian")
             );
             petRepository.saveAll(seedPets);
-            log.info("Seeded {} clinic pets into webdev2_week8.", seedPets.size());
+            log.info("Seeded {} clinic pets into clinic database.", seedPets.size());
         }
 
         List<Pet> allPets = petRepository.findAll();

@@ -33,14 +33,6 @@ public class TaskControllerTest {
     }
 
     @Test
-    @DisplayName("GET / redirects to /tasks")
-    void testRootRedirect() throws Exception {
-        mockMvc.perform(get("/"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/tasks"));
-    }
-
-    @Test
     @DisplayName("GET /tasks returns 200 and task-list view with tasks in model")
     void testListTasks() throws Exception {
         taskService.save(new Task(null, "Task Alpha", "Description Alpha", false));

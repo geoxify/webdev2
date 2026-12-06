@@ -29,14 +29,6 @@ public class TaskController {
     }
 
     /**
-     * Redirects root URL "/" to the main task listing.
-     */
-    @GetMapping("/")
-    public String index() {
-        return "redirect:/tasks";
-    }
-
-    /**
      * Task 2: List Routing
      * Retrieves all tasks from the service, adds them to the Model, and returns "task-list".
      */
