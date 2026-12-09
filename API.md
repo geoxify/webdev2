@@ -234,7 +234,7 @@ Registers a new clinic pet and returns the created resource with a `Location` he
 
 Replaces all updatable fields of an existing pet (omitted optional fields are reset to `null`).
 
-#### Request Body (`UpdatePetRequest`)
+#### Request Body (`PutPetRequest`)
 
 | Field | Type | Required | Constraints |
 |---|---|---|---|
@@ -641,7 +641,7 @@ All `/api/pets/**`, `/api/owners/**`, `/api/appointments/**`, `/api/veterinarian
 ### 21. Session Sign-In & Sign-Out
 
 - **`POST /api/auth/login`** *(CSRF-protected)* — Request `{ "username": "...", "password": "..." }` → `200 OK` `CurrentUserDTO` (`id`, `username`, `displayName`, `role`, `ownerId`; never returns `passwordHash`) or `401 Unauthorized` `ErrorResponse`. Rotates session ID and CSRF token on success.
-- **`POST /api/auth/logout`** *(CSRF-protected)* → `200 OK` `{ "message": "Signed out successfully." }`, invalidating the `HttpSession` and clearing `JSESSIONID`.
+- **`POST /api/auth/logout`** *(CSRF-protected)* → `200 OK` `{ "message": "Signed out successfully." }`, invalidating the server `HttpSession` (subsequent requests carrying the prior `JSESSIONID` return `401 Unauthorized`).
 - **`GET /api/auth/me`** *(authenticated)* → `200 OK` `CurrentUserDTO` or `401 Unauthorized` `ErrorResponse`.
 
 ### 22. Veterinarian Workload Report (`ROLE_MANAGER`, `ROLE_READER`)
@@ -649,3 +649,12 @@ All `/api/pets/**`, `/api/owners/**`, `/api/appointments/**`, `/api/veterinarian
 `GET /api/reports/workload`
 
 - **Responses:** `200 OK` `List<VeterinarianWorkloadDTO>`, `401 Unauthorized` (anonymous), `403 Forbidden` (`ROLE_OWNER`).
+
+### 23. Health & Database Readiness Probe (F5)
+
+`GET /api/health` *(public)*
+
+- **Responses:**
+  - `200 OK`: `{ "status": "UP", "database": "UP" }` when MySQL responds to `SELECT 1`
+  - `503 Service Unavailable`: `{ "status": "DEGRADED", "database": "DOWN" }` when database connectivity fails
+- Exposes zero JDBC URLs, credentials, or internal environment details.

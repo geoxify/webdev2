@@ -90,6 +90,8 @@ class Week16ServiceUnitTest {
         ResourceConflictException ex = assertThrows(ResourceConflictException.class,
                 () -> appointmentService.bookAppointment(request));
         assertTrue(ex.getMessage().contains("already has a scheduled appointment"));
+        assertFalse(ex.getMessage().contains("Dr. Dr."));
+        assertTrue(ex.getMessage().startsWith("Dr. Elena Torres "));
         verify(appointmentRepository, never()).saveAndFlush(any());
     }
 
@@ -114,6 +116,8 @@ class Week16ServiceUnitTest {
         ResourceConflictException ex = assertThrows(ResourceConflictException.class,
                 () -> appointmentService.bookAppointment(request));
         assertTrue(ex.getMessage().contains("daily capacity"));
+        assertFalse(ex.getMessage().contains("Dr. Dr."));
+        assertTrue(ex.getMessage().startsWith("Dr. Roberto Cruz "));
         verify(appointmentRepository, never()).saveAndFlush(any());
     }
 

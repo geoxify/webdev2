@@ -5,6 +5,7 @@ import com.example.webdev2.repository.PetRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.List;
  * and logs {@code petRepository.findAll()} as a Task 1 smoke test.
  */
 @Component
+@ConditionalOnProperty(name = "app.seed.pets.enabled", havingValue = "true", matchIfMissing = true)
 public class PetDataSeeder implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(PetDataSeeder.class);

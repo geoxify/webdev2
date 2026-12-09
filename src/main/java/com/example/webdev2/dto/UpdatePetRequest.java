@@ -5,8 +5,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Request DTO used by {@code PUT /api/pets/{id}} (full replacement) and
- * {@code PATCH /api/pets/{id}} (partial update of non-null fields).
+ * Request DTO used by {@code PATCH /api/pets/{id}} (partial update of non-null fields).
+ * Full replacement ({@code PUT /api/pets/{id}}) uses {@link PutPetRequest}.
  */
 public class UpdatePetRequest {
 

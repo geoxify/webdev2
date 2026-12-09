@@ -96,7 +96,7 @@ Click quickly through: `config.js` → `app.js` (point to `apiFetch` / `loadPets
 >
 > In the browser, `config.js` resolves `API_BASE` to an empty string `""` on any port served by Spring Boot—which I fixed in Week 17 after discovering hardcoded port `8080` broke our `8081` restore test. Then `app.js` calls `fetch` with `credentials: "same-origin"` so the `HttpOnly` `JSESSIONID` cookie goes along automatically, and attaches `X-CSRF-TOKEN` from in-memory `state.csrf` on every mutation—never `localStorage`.
 >
-> On the server, requests hit `PetController`. Notice `PetController` never binds or returns raw JPA `@Entity` classes—it accepts validated Java `record` DTOs like `CreatePetRequest` and `PutPetRequest` and returns `PetDTO`. That prevents over-posting and prevents lazy-loading serialization leaks.
+> On the server, requests hit `PetController`. Notice `PetController` never binds or returns raw JPA `@Entity` classes—it accepts validated DTOs like `CreatePetRequest`, `PutPetRequest`, and `UpdatePetRequest` and returns `PetDTO`. That prevents over-posting and prevents lazy-loading serialization leaks.
 >
 > Inside `PetService`, the class defaults to `@Transactional(readOnly = true)` while mutations use `@Transactional`. `PetService` validates sort fields against an allowlist, caps page size at `100`, trims inputs, checks case-insensitive microchip uniqueness, and maps entities to DTOs *before* leaving the transaction. Finally, any validation failure, missing ID, or constraint conflict flows into `GlobalExceptionHandler`, which returns our consistent `ErrorResponse` JSON (`status`, `message`, `timestamp`, and field `errors`) with semantic codes `400`, `404`, and `409`."
 
@@ -112,7 +112,7 @@ Click quickly through: `config.js` → `app.js` (point to `apiFetch` / `loadPets
    - Microchip: `MC-W18-DEMO-01`, Name: `MochiDemo`, Species: `Cat`, Breed: `Calico`, Age: `2`, Owner: `Carlos Mendoza`. Submit.
 4. **Update Pet (`PUT 200` + `PATCH 200`):**
    - Click **Edit** on `MochiDemo` → change Name to `MochiDemo Updated`, Age to `3` → click **Save Changes (PUT)**. Point out the button resets cleanly back to `Register Pet` (fixing our Week 16 `DEF-3` bug).
-   - Click **View** on `MochiDemo Updated` → Quick Patch Age to `4` → **Patch Age**.
+   - Click **Inspect** on `MochiDemo Updated` → Quick Patch Age to `4` → **Patch Age**.
 5. **Owners Directory CRUD (`POST` + `PUT` + `DELETE`):**
    - Switch to **Owners Directory**. Create `Demo TempOwner` (`09170001818`). Edit phone to `09170001819`. Delete `Demo TempOwner` cleanly (`204`).
    - Try deleting `Carlos Mendoza` (who owns pets) → show `409 Conflict` error banner (`fk_pet_owner ON DELETE RESTRICT`).

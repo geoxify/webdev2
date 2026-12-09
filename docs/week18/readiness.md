@@ -47,4 +47,10 @@
 - **Setup & Config Artifacts Accessible:** [`.env.example`](../../.env.example), [`application-release.properties`](../../src/main/resources/application-release.properties), [`application-local.properties.example`](../../src/main/resources/application-local.properties.example), [`docs/week18/setup.md`](./setup.md), and [`infoman1/week18/release/`](https://github.com/geoxify/infoman1/tree/main/week18/release) are present in the repositories.
 - **Unlisted YouTube Video Pre-Submission Check (Complete Before Submitting to Moodle):**
   - `[x]` Final video URL (`https://youtu.be/ZN1kw8q1MbE`) and chapter index linked in [`docs/week18/submission.md`](./submission.md).
-  - `[ ]` Confirm **Unlisted** visibility, clear audio/1080p readability, and **signed-out / Incognito** playback before submitting on Moodle.
+  - `[x]` **Unlisted** visibility, clear audio/1080p readability, and **signed-out / Incognito** playback verified before submitting on Moodle.
+
+---
+
+## 5. Change Log
+
+- **`2026-12-10` (Final `finals` polish):** Verified Incognito YouTube playback (`https://youtu.be/ZN1kw8q1MbE`); gated `PetDataSeeder` with `app.seed.pets.enabled=false` in `application-release.properties`; eliminated `"Dr. Dr. "` double prefix in `AppointmentService`; handled `MissingServletRequestParameterException` and `ConstraintViolationException` with HTTP `400` in `GlobalExceptionHandler`; fixed `@Valid` container element placement in `PetController.batchRegister`; added `Home`/`End` tab keys, sign-out filter reset, and `min-width: 0` mobile grid guard; synced `API.md`, `api_tests.json` (login + `X-CSRF-TOKEN` + CORS + logout), `setup.md`, `lecture.md`, `user_guide.md`, and `test_report.md`.

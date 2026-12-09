@@ -391,7 +391,6 @@ async function handlePetFormSubmit(e) {
   const isEdit = state.editingPetId != null;
   const endpoint = isEdit ? `/api/pets/${encodeURIComponent(state.editingPetId)}` : "/api/pets";
   const method = isEdit ? "PUT" : "POST";
-  const originalLabel = submitBtn.textContent;
 
   state.inFlight.petSubmit = true;
   submitBtn.disabled = true;
@@ -1227,6 +1226,14 @@ function showSignedOutShell(message = "Sign in to access the veterinary clinic p
   state.currentUser = null;
   state.selectedPetId = null;
   state.selectedOwnerId = null;
+  state.species = "";
+  state.sort = "id,asc";
+  state.size = 5;
+  state.page = 0;
+  document.querySelector("#species-filter").value = "";
+  document.querySelector("#custom-species-input").value = "";
+  document.querySelector("#sort-select").value = "id,asc";
+  document.querySelector("#size-select").value = "5";
   resetPetFormToCreateMode(true);
   resetOwnerFormToCreateMode(true);
 
@@ -1415,12 +1422,21 @@ function initTabs() {
       activateTab(btn.dataset.tab, true);
     });
     btn.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
       const visibleButtons = buttons.filter((b) => !b.classList.contains("hidden"));
       const idx = visibleButtons.indexOf(btn);
       if (idx === -1 || visibleButtons.length === 0) return;
-      const offset = e.key === "ArrowRight" ? 1 : -1;
-      const nextBtn = visibleButtons[(idx + offset + visibleButtons.length) % visibleButtons.length];
+      let nextIdx = idx;
+      if (e.key === "ArrowRight") {
+        nextIdx = (idx + 1) % visibleButtons.length;
+      } else if (e.key === "ArrowLeft") {
+        nextIdx = (idx - 1 + visibleButtons.length) % visibleButtons.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = visibleButtons.length - 1;
+      }
+      const nextBtn = visibleButtons[nextIdx];
       e.preventDefault();
       nextBtn.focus();
       activateTab(nextBtn.dataset.tab, true);

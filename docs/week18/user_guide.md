@@ -29,7 +29,7 @@ All authentication (`HttpSession` + `BCryptPasswordEncoder(12)`), CSRF protectio
 
 ### Tab 1 — Patients (Pets)
 - **Filter, Sort & Paginate:** Filter by species (dropdown or custom query), sort (`id`, `name`, `age`, `species`), choose page size (`5`, `10`, `20`), and page through results (`Previous` / `Next`). Empty filter matches show a non-error empty-state message.
-- **Inspect Pet Detail & Vaccinations:** Click **View** on any row or enter a numeric Pet ID in **Inspect Pet by ID** to view owner contact details, vaccination history, and appointments.
+- **Inspect Pet Detail & Vaccinations:** Click **Inspect** on any row or enter a numeric Pet ID in **Inspect Pet by ID** to view owner contact details, vaccination history, and appointments.
 - **Register / Edit Pet (`ROLE_MANAGER`):**
   - Required fields: `Microchip Number` (min 3 non-whitespace chars, unique), `Pet Name`, `Species`.
   - Optional fields: `Breed`, `Age` (`>= 0`), `Registered Owner`.

@@ -273,6 +273,31 @@ class Week16ApiSecurityTest {
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.status").value(400))
                     .andExpect(jsonPath("$.errors[*].field", hasItem("species")));
+
+            // Missing required ?name query parameter returns structured 400 rather than 500
+            mockMvc.perform(get("/api/pets/species")
+                            .session(mgrCtx.session()))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.status").value(400))
+                    .andExpect(jsonPath("$.message", containsString("name")));
+
+            // Batch registration validates List<@Valid CreatePetRequest> elements and returns 400
+            mockMvc.perform(post("/api/pets/batch")
+                            .session(mgrCtx.session())
+                            .header(mgrCtx.headerName(), mgrCtx.token())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("""
+                                    [
+                                      {
+                                        "microchipNumber": "  A  ",
+                                        "name": "BadBatch",
+                                        "species": "Dog"
+                                      }
+                                    ]
+                                    """))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.status").value(400))
+                    .andExpect(jsonPath("$.errors[*].field", hasItem("microchipNumber")));
         } finally {
             petRepository.deleteById(pet.getId());
             clinicUserRepository.deleteById(manager.getId());

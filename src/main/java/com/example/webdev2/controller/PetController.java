@@ -114,7 +114,7 @@ public class PetController {
 
     @PostMapping("/batch")
     @PreAuthorize("@clinicAccessGuard.isManager(authentication)")
-    public ResponseEntity<String> batchRegister(@Valid @RequestBody List<CreatePetRequest> requests) {
+    public ResponseEntity<String> batchRegister(@RequestBody List<@Valid CreatePetRequest> requests) {
         petService.batchRegisterRequests(requests);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body("Batch registered " + requests.size() + " pets.");

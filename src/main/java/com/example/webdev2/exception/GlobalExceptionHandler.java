@@ -1,6 +1,7 @@
 package com.example.webdev2.exception;
 
 import com.example.webdev2.dto.ErrorResponse;
+import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -11,6 +12,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -57,6 +59,26 @@ public class GlobalExceptionHandler {
                             }
                             return new ErrorResponse.FieldError(field != null ? field : "request", err.getDefaultMessage());
                         }))
+                .toList();
+
+        String summary = fieldErrors.stream()
+                .map(fe -> fe.field() + ": " + fe.message())
+                .collect(Collectors.joining("; "));
+        String message = summary.isBlank() ? "Validation failed" : "Validation failed: " + summary;
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ErrorResponse.withErrors(HttpStatus.BAD_REQUEST.value(), message, fieldErrors));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException ex) {
+        List<ErrorResponse.FieldError> fieldErrors = ex.getConstraintViolations().stream()
+                .map(v -> {
+                    String path = v.getPropertyPath() != null ? v.getPropertyPath().toString() : "request";
+                    int lastDot = path.lastIndexOf('.');
+                    String field = lastDot >= 0 ? path.substring(lastDot + 1) : path;
+                    return new ErrorResponse.FieldError(field, v.getMessage());
+                })
                 .toList();
 
         String summary = fieldErrors.stream()
@@ -133,6 +155,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         String message = "Invalid value '" + ex.getValue() + "' for parameter '" + ex.getName() + "'.";
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ErrorResponse.of(HttpStatus.BAD_REQUEST.value(), message));
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ErrorResponse> handleMissingRequestParam(MissingServletRequestParameterException ex) {
+        String message = "Required query parameter '" + ex.getParameterName() + "' is missing.";
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ErrorResponse.of(HttpStatus.BAD_REQUEST.value(), message));
     }

@@ -108,7 +108,7 @@ public class AppointmentService {
         if (appointmentRepository.existsByVeterinarianIdAndAppointmentDateAndStatus(
                 vet.getId(), request.appointmentDate(), "SCHEDULED")) {
             throw new ResourceConflictException(
-                    "Dr. " + vet.getFirstName() + " " + vet.getLastName()
+                    formatVeterinarianName(vet)
                     + " already has a scheduled appointment at that exact date and time.");
         }
 
@@ -117,7 +117,7 @@ public class AppointmentService {
         long dailyCount = appointmentRepository.countScheduledForVetInWindow(vet.getId(), dayStart, dayEnd);
         if (dailyCount >= MAX_DAILY_SCHEDULED_PER_VET) {
             throw new ResourceConflictException(
-                    "Dr. " + vet.getFirstName() + " " + vet.getLastName()
+                    formatVeterinarianName(vet)
                     + " has reached the daily capacity of " + MAX_DAILY_SCHEDULED_PER_VET
                     + " scheduled appointments on " + dayStart.toLocalDate() + ".");
         }
@@ -223,6 +223,16 @@ public class AppointmentService {
             return new BigDecimal("500.00");
         }
         return new BigDecimal("550.00");
+    }
+
+    private String formatVeterinarianName(Veterinarian vet) {
+        String first = vet.getFirstName() != null ? vet.getFirstName().trim() : "";
+        String last = vet.getLastName() != null ? vet.getLastName().trim() : "";
+        String full = (first + " " + last).trim();
+        if (full.regionMatches(true, 0, "Dr.", 0, 3)) {
+            return full;
+        }
+        return "Dr. " + full;
     }
 
     private AppointmentDTO toDTO(Appointment appointment) {

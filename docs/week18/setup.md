@@ -19,7 +19,7 @@
 
 ## 2. Database Installation & Schema Ownership
 
-The Spring Boot runtime uses `spring.jpa.hibernate.ddl-auto=none`. **Do not** grant `CREATE`, `ALTER`, or `DROP` to the runtime MySQL account (`'vetclinic_app'@'localhost'`) in the target release database.
+The Spring Boot runtime uses `spring.jpa.hibernate.ddl-auto=none`, and `application-release.properties` sets `app.seed.pets.enabled=false` so `PetDataSeeder` never runs or logs startup dumps in release mode (`infoman1/week18/release/seed.sql` owns baseline clinic data). **Do not** grant `CREATE`, `ALTER`, or `DROP` to the runtime MySQL account (`'vetclinic_app'@'localhost'`) in the target release database.
 
 Execute the SQL files from [`infoman1/week18/release/`](https://github.com/geoxify/infoman1/tree/main/week18/release) in strict order as your MySQL schema maintainer (`root@localhost` or equivalent):
 
@@ -56,7 +56,7 @@ Execute the SQL files from [`infoman1/week18/release/`](https://github.com/geoxi
 | `DEMO_READER_PASSWORD` | *(empty)* | Password hashed via `BCryptPasswordEncoder(12)` for `clinic_reader` |
 | `DEMO_OWNER_PASSWORD` | *(empty)* | Password hashed via `BCryptPasswordEncoder(12)` for `owner_carlos` |
 
-For the automated test suite (`src/test/resources/application.properties`), supply `TEST_DB_URL` (default `jdbc:mysql://localhost:3306/vetclinic_test?createDatabaseIfNotExist=true`), `TEST_DB_USERNAME`, and `TEST_DB_PASSWORD` (or a local gitignored `application-local.properties`).
+For the automated test suite (`src/test/resources/application.properties`), supply `TEST_DB_URL` (default `jdbc:mysql://localhost:3306/vetclinic_test?createDatabaseIfNotExist=true`), `TEST_DB_USERNAME`, and `TEST_DB_PASSWORD` (or a local gitignored `application-local.properties`). Note that running `.\mvnw.cmd clean verify` uses `spring.jpa.hibernate.ddl-auto=update` against the **disposable `vetclinic_test` database only** — use a separate privileged test-database account or a scoped `vetclinic_test.*`-only grant for `TEST_DB_USERNAME`, and **never** grant `CREATE`/`ALTER`/`DROP` on `vetclinic_db`.
 
 ---
 
@@ -71,7 +71,7 @@ Produces the executable archive `target/webdev2-0.0.1-SNAPSHOT.jar` after runnin
 
 ### Step B — Initial Local Account Provisioning (One-Time on Fresh DB)
 
-On a brand-new database where `clinic_user` is empty, pass temporary passwords via environment variables with `SEED_DEMO_USERS=true` for the first startup, verify login works, then restart with `SEED_DEMO_USERS=false` and clear the password variables:
+On a brand-new database where `clinic_user` is empty, pass temporary passwords via environment variables with `SEED_DEMO_USERS=true` for the first startup, verify login works, then restart with `SEED_DEMO_USERS=false` and clear the password variables. *(If restoring directly from `infoman1/week18/release/backup_sanitized.sql`, run `DELETE FROM clinic_user;` first so `ClinicUserSeeder` inserts real local BCrypt hashes rather than skipping existing `<SANITIZED_BCRYPT_HASH>` rows.)*
 
 ```powershell
 $env:DB_URL = "jdbc:mysql://localhost:3306/vetclinic_db"
