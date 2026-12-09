@@ -1,27 +1,25 @@
-# WEBDEV2 — Week 17 (F5) Submission Index
+# WEBDEV2 — Week 18 Final Examination Submission Index
 
 **Course:** Web Development 2 (`WEBDEV2`)  
-**Milestone:** Week 17 — F5: Deployment, Documentation and Release  
+**Assessment:** Week 18 Final Examination — Full-Stack Release and Walkthrough  
 **Student:** Geoff Benedict P. Cariño (`2511028`)  
 **Repository:** `https://github.com/geoxify/webdev2`  
-**Submitted Branch:** [`week17`](https://github.com/geoxify/webdev2/tree/week17)  
-**Shared INFOMAN1 Release Folder:** [`infoman1/week17`](https://github.com/geoxify/infoman1/tree/main/week17)
+**Submitted Branch:** [`finals`](https://github.com/geoxify/webdev2/tree/finals)  
+**Shared INFOMAN1 Final Folder:** [`infoman1/week18`](https://github.com/geoxify/infoman1/tree/main/week18)
 
 ---
 
-## Weekly Documentation & Evidence
+## Final Deliverables (`docs/week18/`)
 
-- **Setup, Build & Release Deployment Guide:** [docs/week17/setup.md](docs/week17/setup.md)
-- **User Guide (Roles, Screens & Workflows):** [docs/week17/user_guide.md](docs/week17/user_guide.md)
-- **Release UAT Report (`UAT-REL-1`..`UAT-REL-6` + JAR Restart Persistence):** [docs/week17/uat.md](docs/week17/uat.md)
-- **Lecture Reasoning (Topology, Config/Cookie/Origin, Schema Ownership & Findings):** [docs/week17/lecture.md](docs/week17/lecture.md)
-- **Checkpoint, Release Notes, Limitations & Week 18 Outline:** [docs/week17/checkpoint.md](docs/week17/checkpoint.md)
-- **Safe Environment & Local Config Examples (No Secrets):** [.env.example](.env.example) | [src/main/resources/application-release.properties](src/main/resources/application-release.properties) | [src/main/resources/application-local.properties.example](src/main/resources/application-local.properties.example)
-- **REST API Reference & Postman Collection:** [API.md](API.md) | [api_tests.json](api_tests.json)
-- **Evidence Artifacts:**
-  - [docs/week17/evidence/maven_verify_output.txt](docs/week17/evidence/maven_verify_output.txt)
-  - [docs/week17/evidence/release_jar_uat.txt](docs/week17/evidence/release_jar_uat.txt)
-  - [docs/week17/evidence/browser_f5_signout.png](docs/week17/evidence/browser_f5_signout.png)
+- **Submission & Timestamp Index:** [`docs/week18/submission.md`](docs/week18/submission.md)
+- **Final Technical Defense (`lecture.md`):** [`docs/week18/lecture.md`](docs/week18/lecture.md)
+- **Setup, Build & Release Deployment Guide:** [`docs/week18/setup.md`](docs/week18/setup.md)
+- **User Guide (Roles, Screens & Workflows):** [`docs/week18/user_guide.md`](docs/week18/user_guide.md)
+- **Final Test Report & Evidence:** [`docs/week18/test_report.md`](docs/week18/test_report.md) | [`docs/week18/evidence/`](docs/week18/evidence/)
+- **Release-Readiness Audit (Ongoing Assessment 6):** [`docs/week18/readiness.md`](docs/week18/readiness.md)
+- **Combined Recording Walkthrough Script:** [`docs/week18/walkthrough_script.md`](docs/week18/walkthrough_script.md)
+- **Safe Environment & Local Config Examples (No Secrets):** [`.env.example`](.env.example) | [`src/main/resources/application-release.properties`](src/main/resources/application-release.properties) | [`src/main/resources/application-local.properties.example`](src/main/resources/application-local.properties.example)
+- **REST API Reference & Postman Collection:** [`API.md`](API.md) | [`api_tests.json`](api_tests.json)
 
 ## Frontend Entry Point
 

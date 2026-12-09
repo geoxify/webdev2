@@ -1,0 +1,603 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24820 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------------< com.example:webdev2 >-------------------------
+[INFO] Building webdev2 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ webdev2 ---
+[INFO] Deleting C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ webdev2 ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 9 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ webdev2 ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 80 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ webdev2 ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ webdev2 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ webdev2 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running Lab 11 — Capstone Milestone 3 Hardening Tests
+22:02:36.423 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.webdev2.Lab11Milestone3Test]: Lab11Milestone3Test does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:02:36.685 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Lab11Milestone3Test
+22:02:36.896 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.webdev2.Lab11Milestone3Test]: Lab11Milestone3Test does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:02:36.902 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Lab11Milestone3Test
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-09T22:02:37.840+08:00  INFO 25200 --- [           main] c.example.webdev2.Lab11Milestone3Test    : Starting Lab11Milestone3Test using Java 24.0.2 with PID 25200 (started by geo in C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2)
+2026-12-09T22:02:37.843+08:00  INFO 25200 --- [           main] c.example.webdev2.Lab11Milestone3Test    : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T22:02:39.643+08:00  INFO 25200 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T22:02:39.828+08:00  INFO 25200 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 166 ms. Found 13 JPA repository interfaces.
+2026-12-09T22:02:41.101+08:00  INFO 25200 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-09T22:02:41.227+08:00  INFO 25200 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-09T22:02:42.299+08:00  INFO 25200 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T22:02:42.346+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T22:02:42.972+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3bbc47c9
+2026-12-09T22:02:42.975+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T22:02:43.155+08:00  INFO 25200 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/vetclinic_test?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 26.7
+	Default catalog/schema: vetclinic_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-09T22:02:45.471+08:00  INFO 25200 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T22:02:45.690+08:00  INFO 25200 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T22:02:45.849+08:00  INFO 25200 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T22:02:48.476+08:00  INFO 25200 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name clinicUserDetailsService
+2026-12-09T22:02:48.871+08:00  WARN 25200 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-09T22:02:49.534+08:00  INFO 25200 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-09T22:02:50.536+08:00  INFO 25200 --- [           main] c.example.webdev2.Lab11Milestone3Test    : Started Lab11Milestone3Test in 13.428 seconds (process running for 16.066)
+2026-12-09T22:02:50.805+08:00  INFO 25200 --- [           main] c.example.webdev2.runner.PetDataSeeder   : Task 1 Smoke Test � petRepository.findAll() returned 7 records: [Pet{id=1, microchipNumber='MC-2026-001', name='Bantay', species='Dog', breed='Aspin'}, Pet{id=2, microchipNumber='MC-2026-002', name='Luna', species='Cat', breed='Siamese'}, Pet{id=3, microchipNumber='MC-2026-003', name='Milo', species='Dog', breed='Golden Retriever'}, Pet{id=4, microchipNumber='MC-2026-004', name='Coco', species='Parrot', breed='African Grey'}, Pet{id=5, microchipNumber='MC-2026-005', name='Max', species='Dog', breed='Beagle'}, Pet{id=6, microchipNumber='MC-2026-006', name='Bella', species='Cat', breed='Persian'}, Pet{id=234, microchipNumber='MC-TX-W14-901', name='TX_Toby', species='Dog', breed='Corgi'}]
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\geo\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-09T22:02:51.426+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:51.426+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:51.428+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:51.829+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:51.830+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:51.830+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:51.983+08:00 ERROR 25200 --- [           main] c.e.w.exception.GlobalExceptionHandler   : Unhandled exception in REST API
+
+java.lang.RuntimeException: Sensitive DB connection string leak
+	at com.example.webdev2.service.PetService.findById(PetService.java:124) ~[classes/:na]
+	at com.example.webdev2.controller.PetController.getPetById(PetController.java:55) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.10.jar:7.0.10]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.10.jar:7.0.10]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72) ~[spring-test-7.0.10.jar:7.0.10]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar:6.1]
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160) ~[spring-test-7.0.10.jar:7.0.10]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127) ~[spring-test-7.0.10.jar:7.0.10]
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199) ~[spring-test-7.0.10.jar:7.0.10]
+	at com.example.webdev2.Lab11Milestone3Test.testGenericExceptionReturnsSafe500ErrorResponse(Lab11Milestone3Test.java:106) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+2026-12-09T22:02:52.326+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:52.326+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:52.332+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+2026-12-09T22:02:52.444+08:00  WARN 25200 --- [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: PetController#batchRegister(List)
+2026-12-09T22:02:52.510+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:52.511+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:52.514+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T22:02:52.620+08:00  WARN 25200 --- [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-12-09T22:02:52.839+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:52.840+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:52.841+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:53.145+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:53.146+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:53.149+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T22:02:53.173+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:53.173+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:53.174+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.14 s -- in Lab 11 — Capstone Milestone 3 Hardening Tests
+[INFO] Running Pet Batch Transaction Rollback Tests
+2026-12-09T22:02:53.208+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetBatchTransactionTest]: PetBatchTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:53.212+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetBatchTransactionTest
+2026-12-09T22:02:53.215+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetBatchTransactionTest]: PetBatchTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:53.219+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetBatchTransactionTest
+2026-12-09T22:02:54.036+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T22:02:54.037+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : Duplicate entry 'MC-BATCH-ROLLBACK' for key 'pet.UKk92of6wx70ej50626uc0vvdm7'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.959 s -- in Pet Batch Transaction Rollback Tests
+[INFO] Running Pet CRUD Integration Tests
+2026-12-09T22:02:54.171+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetCrudIntegrationTest]: PetCrudIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.175+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetCrudIntegrationTest
+2026-12-09T22:02:54.177+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetCrudIntegrationTest]: PetCrudIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.179+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetCrudIntegrationTest
+2026-12-09T22:02:54.198+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.198+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.199+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:54.361+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.362+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.364+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in Pet CRUD Integration Tests
+[INFO] Running Pet Repository Smoke Tests
+2026-12-09T22:02:54.419+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetRepositoryTest]: PetRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.422+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetRepositoryTest
+2026-12-09T22:02:54.424+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetRepositoryTest]: PetRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.426+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetRepositoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in Pet Repository Smoke Tests
+[INFO] Running Lab 10 — Capstone Milestone 3 RESTful CRUD API Tests
+2026-12-09T22:02:54.477+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetRestApiMilestone3Test]: PetRestApiMilestone3Test does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.481+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetRestApiMilestone3Test
+2026-12-09T22:02:54.484+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.PetRestApiMilestone3Test]: PetRestApiMilestone3Test does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.486+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.PetRestApiMilestone3Test
+2026-12-09T22:02:54.499+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.500+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.501+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:54.532+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.532+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.535+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-09T22:02:54.561+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.561+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.561+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:54.590+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.590+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.591+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:54.630+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.630+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.632+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T22:02:54.766+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.766+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.768+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:54.796+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.796+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.797+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:54.820+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:54.820+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:54.821+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in Lab 10 — Capstone Milestone 3 RESTful CRUD API Tests
+[INFO] Running Task 1 — 1:1 User/UserProfile and 1:N Department/Employee Mappings
+2026-12-09T22:02:54.873+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task1MappingTest]: Task1MappingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.876+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task1MappingTest
+2026-12-09T22:02:54.878+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task1MappingTest]: Task1MappingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:54.880+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task1MappingTest
+2026-12-09T22:02:54.953+08:00  INFO 25200 --- [           main] com.example.webdev2.Task1MappingTest     : Task 1 1:N findAll departments=[Department{id=46, name='Clinic Operations', location='Building A'}], employees=[Employee{id=76, name='Alice Santos', role='Receptionist', email='alice@vetclinic.local'}, Employee{id=77, name='Marco Reyes', role='Vet Tech', email='marco@vetclinic.local'}]
+2026-12-09T22:02:55.067+08:00  INFO 25200 --- [           main] com.example.webdev2.Task1MappingTest     : Task 1 1:1 saved user=User{id=17, username='geoxify_t1', email='geoff@example.com', createdAt=2026-12-09T22:02:54.972347600}, profile=UserProfile{id=16, fullName='Geoff Cari�o', phoneNumber='09171234567'}
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in Task 1 — 1:1 User/UserProfile and 1:N Department/Employee Mappings
+[INFO] Running Task 2 Part 2 — Enrollment Association Entity & Duplicate Rejection
+2026-12-09T22:02:55.079+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task2EnrollmentTest]: Task2EnrollmentTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:55.083+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task2EnrollmentTest
+2026-12-09T22:02:55.085+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task2EnrollmentTest]: Task2EnrollmentTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:55.087+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task2EnrollmentTest
+2026-12-09T22:02:55.097+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:55.097+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:55.101+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-09T22:02:55.205+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T22:02:55.206+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '61-46' for key 'enrollment.uk_student_course'
+2026-12-09T22:02:55.219+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:55.220+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:55.221+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:55.232+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T22:02:55.232+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '62-47' for key 'enrollment.uk_student_course'
+2026-12-09T22:02:55.233+08:00  INFO 25200 --- [           main] c.example.webdev2.Task2EnrollmentTest    : Task 2 duplicate enrollment rejected: could not execute statement [Duplicate entry '62-47' for key 'enrollment.uk_student_course'] [insert into enrollment (course_id,enrollment_date,grade,student_id) values (?,?,?,?)]; SQL [insert into enrollment (course_id,enrollment_date,grade,student_id) values (?,?,?,?)]; constraint [enrollment.uk_student_course]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in Task 2 Part 2 — Enrollment Association Entity & Duplicate Rejection
+[INFO] Running Task 3 — Fetch Strategies Experiment (LAZY vs @Transactional vs JOIN FETCH)
+2026-12-09T22:02:55.241+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task3FetchStrategyTest]: Task3FetchStrategyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:55.244+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task3FetchStrategyTest
+2026-12-09T22:02:55.247+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task3FetchStrategyTest]: Task3FetchStrategyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:55.249+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task3FetchStrategyTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-09T22:02:55.325+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : Starting Task3FetchStrategyTest using Java 24.0.2 with PID 25200 (started by geo in C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2)
+2026-12-09T22:02:55.325+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T22:02:56.273+08:00  INFO 25200 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T22:02:56.325+08:00  INFO 25200 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 13 JPA repository interfaces.
+2026-12-09T22:02:56.518+08:00  INFO 25200 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-09T22:02:56.587+08:00  INFO 25200 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T22:02:56.590+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-09T22:02:56.616+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@446043bd
+2026-12-09T22:02:56.617+08:00  INFO 25200 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-09T22:02:56.620+08:00  INFO 25200 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/vetclinic_test?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 26.7
+	Default catalog/schema: vetclinic_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-09T22:02:57.035+08:00  INFO 25200 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T22:02:57.094+08:00  INFO 25200 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T22:02:57.293+08:00  INFO 25200 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name clinicUserDetailsService
+2026-12-09T22:02:57.407+08:00  WARN 25200 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-09T22:02:57.524+08:00  INFO 25200 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-09T22:02:57.757+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : Started Task3FetchStrategyTest in 2.498 seconds (process running for 23.288)
+2026-12-09T22:02:57.778+08:00  INFO 25200 --- [           main] c.example.webdev2.runner.PetDataSeeder   : Task 1 Smoke Test � petRepository.findAll() returned 7 records: [Pet{id=1, microchipNumber='MC-2026-001', name='Bantay', species='Dog', breed='Aspin'}, Pet{id=2, microchipNumber='MC-2026-002', name='Luna', species='Cat', breed='Siamese'}, Pet{id=3, microchipNumber='MC-2026-003', name='Milo', species='Dog', breed='Golden Retriever'}, Pet{id=4, microchipNumber='MC-2026-004', name='Coco', species='Parrot', breed='African Grey'}, Pet{id=5, microchipNumber='MC-2026-005', name='Max', species='Dog', breed='Beagle'}, Pet{id=6, microchipNumber='MC-2026-006', name='Bella', species='Cat', breed='Persian'}, Pet{id=234, microchipNumber='MC-TX-W14-901', name='TX_Toby', species='Dog', breed='Corgi'}]
+2026-12-09T22:02:57.821+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : === VARIANT 1: Non-transactional LAZY read ===
+2026-12-09T22:02:57.832+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : VARIANT 1 SQL count = 1, exception stack trace:
+org.hibernate.LazyInitializationException: Could not initialize proxy [com.example.webdev2.model.Department#47] - no session
+	at org.hibernate.proxy.AbstractLazyInitializer.initialize(AbstractLazyInitializer.java:178)
+	at org.hibernate.proxy.AbstractLazyInitializer.getImplementation(AbstractLazyInitializer.java:348)
+	at org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor.call(ByteBuddyInterceptor.java:45)
+	at org.hibernate.proxy.pojo.BasicLazyInitializer.invoke(BasicLazyInitializer.java:88)
+	at org.hibernate.proxy.pojo.bytebuddy.ByteBuddyInterceptor.intercept(ByteBuddyInterceptor.java:40)
+	at org.hibernate.proxy.ProxyConfiguration$InterceptorDispatcher.intercept(ProxyConfiguration.java:95)
+	at com.example.webdev2.model.Department$HibernateProxy.getName(Unknown Source)
+	at com.example.webdev2.service.EmployeeFetchService.getDepartmentNameOutsideTransaction(EmployeeFetchService.java:27)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:710)
+	at com.example.webdev2.service.EmployeeFetchService$$SpringCGLIB$$0.getDepartmentNameOutsideTransaction(<generated>)
+	at com.example.webdev2.Task3FetchStrategyTest.lambda$testLazyFailureAndBothFixes$0(Task3FetchStrategyTest.java:70)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3223)
+	at com.example.webdev2.Task3FetchStrategyTest.testLazyFailureAndBothFixes(Task3FetchStrategyTest.java:69)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+2026-12-09T22:02:57.832+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : === VARIANT 2: @Transactional(readOnly = true) ===
+2026-12-09T22:02:57.842+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : VARIANT 2 result='Surgery Unit', SQL count = 2
+2026-12-09T22:02:57.842+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : === VARIANT 3: JOIN FETCH query ===
+2026-12-09T22:02:57.854+08:00  INFO 25200 --- [           main] c.e.webdev2.Task3FetchStrategyTest       : VARIANT 3 result='Surgery Unit', SQL count = 1
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.652 s -- in Task 3 — Fetch Strategies Experiment (LAZY vs @Transactional vs JOIN FETCH)
+[INFO] Running Task 4 — Cascade (PERSIST/MERGE vs REMOVE) and orphanRemoval
+2026-12-09T22:02:57.896+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task4CascadeOrphanTest]: Task4CascadeOrphanTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:57.901+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task4CascadeOrphanTest
+2026-12-09T22:02:57.903+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task4CascadeOrphanTest]: Task4CascadeOrphanTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:57.905+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task4CascadeOrphanTest
+2026-12-09T22:02:57.939+08:00  INFO 25200 --- [           main] c.e.webdev2.Task4CascadeOrphanTest       : Task 4(a) BEFORE removeEmployee � departments=1, employees=[Employee{id=79, name='Elena Cruz', role='Radiologist', email='elena.t4@vetclinic.local'}, Employee{id=80, name='Ben Lopez', role='Technician', email='ben.t4@vetclinic.local'}]
+2026-12-09T22:02:57.968+08:00  INFO 25200 --- [           main] c.e.webdev2.Task4CascadeOrphanTest       : Task 4(a) AFTER removeEmployee � departments=1, employees=[Employee{id=79, name='Elena Cruz', role='Radiologist', email='elena.t4@vetclinic.local'}]
+2026-12-09T22:02:58.066+08:00  INFO 25200 --- [           main] c.e.webdev2.Task4CascadeOrphanTest       : Task 4(b) BEFORE Student delete � courses=[Course{id=48, code='WEBDEV2-T4', title='JPA Relationships'}], students=[Student{id=63, studentNumber='2511028-S1', fullName='Geoff Student1'}, Student{id=64, studentNumber='2511028-S2', fullName='Maria Student2'}], enrollments=[Enrollment{id=95, enrollmentDate=2026-12-09, grade='1.25'}, Enrollment{id=96, enrollmentDate=2026-12-09, grade='1.50'}]
+2026-12-09T22:02:58.103+08:00  INFO 25200 --- [           main] c.e.webdev2.Task4CascadeOrphanTest       : Task 4(b) AFTER Student delete � courses=[Course{id=48, code='WEBDEV2-T4', title='JPA Relationships'}], students=[Student{id=64, studentNumber='2511028-S2', fullName='Maria Student2'}], enrollments=[Enrollment{id=96, enrollmentDate=2026-12-09, grade='1.50'}]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in Task 4 — Cascade (PERSIST/MERGE vs REMOVE) and orphanRemoval
+[INFO] Running Task 5 — Capstone Milestone 2: Veterinary Clinic ERD Persistence Smoke Test
+2026-12-09T22:02:58.142+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task5CapstoneModelTest]: Task5CapstoneModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.144+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task5CapstoneModelTest
+2026-12-09T22:02:58.147+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Task5CapstoneModelTest]: Task5CapstoneModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.149+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Task5CapstoneModelTest
+2026-12-09T22:02:58.222+08:00  INFO 25200 --- [           main] c.e.webdev2.Task5CapstoneModelTest       : Task 5 Smoke Test � Owner=Owner{id=113, firstName='Geoff', lastName='Cari�o', phoneNumber='09171234567'}, Pets=[Pet{id=242, microchipNumber='MC-CAP-2026-01', name='Kobe', species='Dog', breed='Shiba Inu'}], Vaccinations=[VaccinationRecord{id=125, vaccineName='5-in-1 DHPP', vaccinationDate=2026-10-01}, VaccinationRecord{id=124, vaccineName='Anti-Rabies', vaccinationDate=2026-09-15}], Appointments=[Appointment{id=80, appointmentDate=2026-12-10T10:30, reasonForVisit='Annual wellness check and booster', status='SCHEDULED'}, Appointment{id=78, appointmentDate=2026-12-20T10:00, reasonForVisit='Annual checkup & booster', status='COMPLETED'}, Appointment{id=79, appointmentDate=2026-12-22T14:00, reasonForVisit='Follow-up vaccination', status='SCHEDULED'}]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in Task 5 — Capstone Milestone 2: Veterinary Clinic ERD Persistence Smoke Test
+[INFO] Running Task Controller Web MVC Tests
+2026-12-09T22:02:58.242+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.243+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.243+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.273+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.273+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.273+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.288+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.288+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.288+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.307+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.308+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.308+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.320+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.321+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.321+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.348+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.349+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.350+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:58.364+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.364+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.364+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:02:58.377+08:00  INFO 25200 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.377+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.378+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in Task Controller Web MVC Tests
+[INFO] Running Task Service & Repository Integration Tests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in Task Service & Repository Integration Tests
+[INFO] Running Task Model Bean Validation Tests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in Task Model Bean Validation Tests
+[INFO] Running Week 13 — F1 Frontend & Related Resource API Integration Tests
+2026-12-09T22:02:58.455+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week13FrontendApiIntegrationTest]: Week13FrontendApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.457+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week13FrontendApiIntegrationTest
+2026-12-09T22:02:58.459+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week13FrontendApiIntegrationTest]: Week13FrontendApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.461+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week13FrontendApiIntegrationTest
+2026-12-09T22:02:58.472+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.473+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.474+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:58.534+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.534+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.535+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:58.545+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.545+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.546+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:58.566+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.566+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.567+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in Week 13 — F1 Frontend & Related Resource API Integration Tests
+[INFO] Running Week 14 — F2 Two-Resource CRUD & Atomic Transaction Rollback Tests
+2026-12-09T22:02:58.727+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week14CrudAndTransactionTest]: Week14CrudAndTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.732+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week14CrudAndTransactionTest
+2026-12-09T22:02:58.733+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week14CrudAndTransactionTest]: Week14CrudAndTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:58.734+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week14CrudAndTransactionTest
+2026-12-09T22:02:58.740+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:58.740+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:58.741+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:02:58.941+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T22:02:58.941+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '244-Anti-Rabies-2026-10-01' for key 'vaccination_record.uk_pet_vaccine_date'
+2026-12-09T22:02:59.107+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:59.108+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:59.109+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.494 s -- in Week 14 — F2 Two-Resource CRUD & Atomic Transaction Rollback Tests
+[INFO] Running Week 15 — F3 Authentication, CSRF, Role & Ownership Security Matrix Tests
+2026-12-09T22:02:59.222+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week15SecurityIntegrationTest]: Week15SecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:59.224+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week15SecurityIntegrationTest
+2026-12-09T22:02:59.226+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week15SecurityIntegrationTest]: Week15SecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:02:59.227+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week15SecurityIntegrationTest
+2026-12-09T22:02:59.240+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:02:59.240+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:02:59.241+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.607 s -- in Week 15 — F3 Authentication, CSRF, Role & Ownership Security Matrix Tests
+[INFO] Running Week 16 — F4 API & Security Filter-Chain Automated Tests
+2026-12-09T22:03:03.832+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week16ApiSecurityTest]: Week16ApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:03.834+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week16ApiSecurityTest
+2026-12-09T22:03:03.835+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week16ApiSecurityTest]: Week16ApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:03.836+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week16ApiSecurityTest
+2026-12-09T22:03:03.840+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:03.841+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:03.842+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:03:03.852+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:03.853+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:03.853+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T22:03:04.831+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:04.832+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:04.834+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T22:03:05.832+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:05.832+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:05.833+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T22:03:07.819+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:07.819+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:07.820+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.988 s -- in Week 16 — F4 API & Security Filter-Chain Automated Tests
+[INFO] Running Week 16 — F4 Real MySQL Transaction Commit & Post-Write Rollback Tests
+2026-12-09T22:03:08.821+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week16MysqlTransactionBoundaryTest]: Week16MysqlTransactionBoundaryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:08.823+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week16MysqlTransactionBoundaryTest
+2026-12-09T22:03:08.824+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week16MysqlTransactionBoundaryTest]: Week16MysqlTransactionBoundaryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:08.825+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week16MysqlTransactionBoundaryTest
+2026-12-09T22:03:08.876+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1062, SQLState: 23000
+2026-12-09T22:03:08.876+08:00  WARN 25200 --- [           main] org.hibernate.orm.jdbc.error             : Duplicate entry '252-Anti-Rabies-2026-10-01' for key 'vaccination_record.uk_pet_vaccine_date'
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in Week 16 — F4 Real MySQL Transaction Commit & Post-Write Rollback Tests
+[INFO] Running Week 16 — F4 Isolated Service Business-Rule Unit Tests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.002 s -- in Week 16 — F4 Isolated Service Business-Rule Unit Tests
+[INFO] Running Week 17 — F5 Release Readiness & Health Probe Tests
+2026-12-09T22:03:10.026+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week17ReleaseVerificationTest]: Week17ReleaseVerificationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:10.030+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week17ReleaseVerificationTest
+2026-12-09T22:03:10.031+08:00  INFO 25200 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.webdev2.Week17ReleaseVerificationTest]: Week17ReleaseVerificationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09T22:03:10.032+08:00  INFO 25200 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.webdev2.Webdev2Application for test class com.example.webdev2.Week17ReleaseVerificationTest
+2026-12-09T22:03:10.037+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:10.037+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:10.039+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T22:03:10.054+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:10.054+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:10.056+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T22:03:10.067+08:00  INFO 25200 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T22:03:10.067+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T22:03:10.068+08:00  INFO 25200 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in Week 17 — F5 Release Readiness & Health Probe Tests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 68, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ webdev2 ---
+[INFO] Building jar: C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2\target\webdev2-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.2:repackage (repackage) @ webdev2 ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2\target\webdev2-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\geo\Desktop\Master Personal Folder\School\Moodle\webdev2\target\webdev2-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  49.677 s
+[INFO] Finished at: 2026-12-09T22:03:12+08:00
+[INFO] ------------------------------------------------------------------------
