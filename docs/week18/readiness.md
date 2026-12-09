@@ -38,7 +38,7 @@
 | Maven wrapper (`mvnw`, `mvnw.cmd`, `.mvn/`), `pom.xml`, Vanilla JS (`src/main/resources/static/`), and tests at branch root | `[x]` Verified |
 | `docs/week18/` deliverables (`submission.md`, `lecture.md`, `setup.md`, `user_guide.md`, `test_report.md`, `readiness.md`, `evidence/`) | `[x]` Verified (`68/68` passing in `evidence/maven_verify_output.txt`) |
 | Zero secrets committed (`application-local.properties` and `.env*` gitignored & excluded from JAR) | `[x]` Verified in `.gitignore` & `pom.xml` |
-| Repository accessible to assessors (`https://github.com/geoxify/webdev2/tree/finals`) | `[ ]` Verify after `git push -u origin finals` |
+| Repository accessible to assessors (`https://github.com/geoxify/webdev2/tree/finals`) | `[x]` Verified (`finals` pushed to `origin`) |
 
 ---
 
