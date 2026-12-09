@@ -64,4 +64,4 @@ jar tf target/webdev2-0.0.1-SNAPSHOT.jar | Select-String -Pattern "local|env"
 
 - **Local Packaged Release Rehearsal:** Verified via clean packaged JAR execution (`--spring.profiles.active=release`) on localhost ports rather than a paid cloud host; external TLS deployment requires a reverse proxy setting `SESSION_COOKIE_SECURE=true` and `FORWARD_HEADERS_STRATEGY=native`.
 - **Simulated Billing & Admin Provisioning:** Consultation fees are stored clinic billing amounts in MySQL without an external payment gateway, and `clinic_user` accounts are administrator-provisioned rather than self-registered.
-- **Unlisted Walkthrough Recording:** Pending user screen recording & unlisted YouTube upload using [`walkthrough_script.md`](./walkthrough_script.md).
+- **Unlisted Walkthrough Recording:** Recorded and uploaded at [https://youtu.be/ZN1kw8q1MbE](https://youtu.be/ZN1kw8q1MbE) (linked in [`submission.md`](./submission.md)).

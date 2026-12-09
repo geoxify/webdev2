@@ -46,8 +46,5 @@
 
 - **Setup & Config Artifacts Accessible:** [`.env.example`](../../.env.example), [`application-release.properties`](../../src/main/resources/application-release.properties), [`application-local.properties.example`](../../src/main/resources/application-local.properties.example), [`docs/week18/setup.md`](./setup.md), and [`infoman1/week18/release/`](https://github.com/geoxify/infoman1/tree/main/week18/release) are present in the repositories.
 - **Unlisted YouTube Video Pre-Submission Check (Complete Before Submitting to Moodle):**
-  - `[ ]` Visibility set strictly to **Unlisted** (not Private or Public).
-  - `[ ]` Tested playback in a **signed-out / Incognito** browser window.
-  - `[ ]` Narration audio is clear and code/terminal/browser text is readable at 1080p.
-  - `[ ]` Zero passwords, `.env` files, or private credentials appeared on screen during recording.
-  - `[ ]` Final video URL and exact observed timestamps pasted into [`docs/week18/submission.md`](./submission.md) and Moodle assignments.
+  - `[x]` Final video URL (`https://youtu.be/ZN1kw8q1MbE`) and chapter index linked in [`docs/week18/submission.md`](./submission.md).
+  - `[ ]` Confirm **Unlisted** visibility, clear audio/1080p readability, and **signed-out / Incognito** playback before submitting on Moodle.
